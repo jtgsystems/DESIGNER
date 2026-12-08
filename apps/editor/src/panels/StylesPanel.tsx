@@ -31,7 +31,7 @@ export default function StylesPanel() {
       .sort((a, b) => b.w * b.h - a.w * a.h)[0];
   }, [editor, snap, pageId]);
 
-  useEffect(() => FONT_PAIRS.forEach((p) => (previewFont(p.heading), previewFont(p.body))), []);
+  useEffect(() => FONT_PAIRS.forEach((p) => (previewFont(p.heading, p.name), previewFont(p.body, 'Crafted typography & clean layout'))), []);
 
   const palette = (colors: string[]) => editor.applyPalette(colors, scope);
   const fonts = async (pair: FontPair) => {
@@ -125,9 +125,12 @@ export default function StylesPanel() {
         <div className="pair-grid">
           {FONT_PAIRS.map((p) => (
             <button key={p.name} className="pair" disabled={busy} onClick={() => fonts(p)} title={`${p.heading} with ${p.body}`}>
-              <b style={{ fontFamily: `'${p.heading}'`, fontWeight: p.headingWeight }}>{p.name}</b>
-              <span style={{ fontFamily: `'${p.body}'` }}>
-                {p.heading === p.body ? p.heading : `${p.heading} and ${p.body}`}
+              <b style={{ fontFamily: `'${p.heading}', var(--font)`, fontWeight: p.headingWeight }}>{p.name}</b>
+              <p className="pair-sample" style={{ fontFamily: `'${p.body}', var(--font)` }}>
+                Crafted typography &amp; clean layout
+              </p>
+              <span className="pair-meta">
+                {p.heading === p.body ? p.heading : `${p.heading} + ${p.body}`}
               </span>
             </button>
           ))}

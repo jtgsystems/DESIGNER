@@ -222,19 +222,24 @@ export function preloadFonts(families: Iterable<string>) {
 // Preview fonts in the font menu without loading every weight for remote Google
 // families; bundled Studio and custom fonts are local and instant.
 const previewed = new Set<string>();
-export function previewFont(family: string) {
-  if (previewed.has(family) || typeof document === 'undefined') return;
+export function previewFont(family: string, sampleText?: string) {
+  if (typeof document === 'undefined') return;
   const info = byFamily.get(family);
   if (!info) return;
-  previewed.add(family);
   if (info.source === 'custom') return;
   if (info.source === 'studio') {
+    if (previewed.has(family)) return;
+    previewed.add(family);
     injectBundledFont(info);
     return;
   }
+  const chars = [...new Set(`${family}${sampleText ?? ''}`)].sort().join('').slice(0, 140);
+  const key = `${family}\0${chars}`;
+  if (previewed.has(key)) return;
+  previewed.add(key);
   const link = document.createElement('link');
   link.rel = 'stylesheet';
-  link.href = `https://fonts.googleapis.com/css2?family=${encodeURIComponent(family).replace(/%20/g, '+')}&text=${encodeURIComponent(family)}&display=swap`;
+  link.href = `https://fonts.googleapis.com/css2?family=${encodeURIComponent(family).replace(/%20/g, '+')}&text=${encodeURIComponent(chars)}&display=swap`;
   document.head.appendChild(link);
 }
 

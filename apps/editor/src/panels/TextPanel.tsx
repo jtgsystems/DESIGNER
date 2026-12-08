@@ -5,7 +5,7 @@ import type { TextElement } from '../doc/types';
 import { addLibraryItem, dragProps, type LibraryItem } from './library';
 import { Section } from './controls';
 import { Icon } from '../ui/icons';
-import { ensureFont } from '../fonts/fonts';
+import { ensureFont, previewFont } from '../fonts/fonts';
 import { useBrand } from './brand';
 import { COBALT } from '../doc/colors';
 
@@ -26,9 +26,8 @@ export const COMBOS: Combo[] = [
   {
     name: 'Editorial cover',
     els: [
-      t({ text: 'AUTUMN ISSUE', fontFamily: 'General Sans', fontSize: 16, fontWeight: 600, letterSpacing: 360, w: 560, x: 0, y: 0, align: 'center' }),
-      t({ text: 'Quiet Luxury', fontFamily: 'Boska', fontSize: 102, fontWeight: 700, lineHeight: 0.96, w: 560, x: 0, y: 34, align: 'center' }),
-      t({ text: 'Architecture, light and objects built to endure', fontFamily: 'General Sans', fontSize: 22, fontWeight: 400, w: 560, x: 0, y: 146, align: 'center' }),
+      t({ text: 'Quiet\nLuxury', fontFamily: 'Boska', fontSize: 102, fontWeight: 700, lineHeight: 0.94, w: 560, x: 0, y: 0, align: 'center' }),
+      t({ text: 'Architecture, light and objects built to endure', fontFamily: 'General Sans', fontSize: 22, fontWeight: 400, w: 560, x: 0, y: 204, align: 'center' }),
     ],
   },
   {
@@ -139,11 +138,23 @@ export function comboElements(c: Combo) {
   return c.els.map((p) => makeText({ ...p, text: p.text!, h: (p.fontSize ?? 32) * (p.lineHeight ?? 1.3) * p.text!.split('\n').length }));
 }
 
+const STUDIO_SPECIMENS: { family: string; weight: number; italic?: boolean; style: string; sample: string }[] = [
+  { family: 'Clash Display', weight: 600, style: 'Editorial display', sample: 'Aa' },
+  { family: 'Satoshi', weight: 700, style: 'Swiss neo-grotesk', sample: 'Aa' },
+  { family: 'Boska', weight: 700, style: 'Luxury serif', sample: 'Aa' },
+  { family: 'Cabinet Grotesk', weight: 800, style: 'Poster grotesk', sample: 'Aa' },
+  { family: 'Instrument Serif', weight: 400, italic: true, style: 'Condensed serif', sample: 'Aa' },
+  { family: 'Geist', weight: 600, style: 'Technical sans', sample: 'Aa' },
+  { family: 'Melodrama', weight: 600, style: 'Dramatic serif', sample: 'Aa' },
+  { family: 'Tanker', weight: 400, style: 'Heavy poster', sample: 'AA' },
+];
+
 export default function TextPanel() {
   const editor = useEditor();
   const brand = useBrand();
   useEffect(() => {
     COMBOS.forEach((c) => c.els.forEach((e) => e.fontFamily && ensureFont(e.fontFamily)));
+    STUDIO_SPECIMENS.forEach((s) => previewFont(s.family));
   }, []);
 
   const presets: { label: string; size: number; weight: number; item: LibraryItem }[] = [
@@ -162,6 +173,46 @@ export default function TextPanel() {
           {p.label}
         </button>
       ))}
+      <Section
+        title="Studio font specimens"
+        action={<button onClick={() => editor.openPanel('font')}>All fonts</button>}
+      >
+        <div className="type-showcase-grid">
+          {STUDIO_SPECIMENS.map((s) => {
+            const item: LibraryItem = {
+              kind: 'text',
+              patch: { ...TEXT_PRESETS.heading, text: s.family, fontFamily: s.family, fontWeight: s.weight, italic: !!s.italic },
+            };
+            return (
+              <button
+                key={s.family}
+                className="type-showcase-card"
+                title={`Add or switch to ${s.family} (${s.style})`}
+                onClick={() => {
+                  ensureFont(s.family, s.weight, !!s.italic).then(() => editor.refitAllText());
+                  if (editor.selected().some((el) => el.type === 'text')) {
+                    editor.updateSelected((el) =>
+                      el.type === 'text' ? { fontFamily: s.family, fontWeight: s.weight, italic: !!s.italic } : null,
+                    );
+                  } else {
+                    addLibraryItem(editor, item);
+                  }
+                }}
+                {...dragProps(item)}
+              >
+                <span
+                  className="type-showcase-glyph"
+                  style={{ fontFamily: `"${s.family}", var(--font)`, fontWeight: s.weight, fontStyle: s.italic ? 'italic' : 'normal' }}
+                >
+                  {s.sample}
+                </span>
+                <span className="type-showcase-name">{s.family}</span>
+                <span className="type-showcase-tag">{s.style}</span>
+              </button>
+            );
+          })}
+        </div>
+      </Section>
       <Section title="Font combinations">
         <div className="grid-2">
           {COMBOS.map((c) => {
