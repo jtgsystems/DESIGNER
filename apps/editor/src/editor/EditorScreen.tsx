@@ -26,7 +26,7 @@ import { startAutoVersions } from '../io/versions';
 import { registerCustomFonts } from '../fonts/custom';
 
 // The start page can ask for a rail panel to be open when a new design loads.
-const RAIL_PANELS = ['templates', 'elements', 'text', 'photos', 'uploads', 'draw', 'audio', 'brand', 'layers', 'apps'] as const;
+const RAIL_PANELS = ['templates', 'elements', 'text', 'photos', 'uploads', 'draw', 'vector', 'audio', 'brand', 'layers', 'apps'] as const;
 
 function openRequestedPanel(editor: Editor) {
   let id: string | null = null;

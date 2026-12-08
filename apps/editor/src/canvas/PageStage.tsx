@@ -14,6 +14,7 @@ import { CropOverlay } from './CropOverlay';
 import { importFiles } from '../io/upload';
 import { dropLibraryItem, LIBRARY_MIME } from '../panels/library';
 import { smoothPath } from './draw';
+import { sketchSecondPass } from './sketch';
 import { activeCollab, usePeers } from '../collab/collab';
 import { listUploads } from '../io/uploads';
 import { CommentDraft, CommentPins } from './Comments';
@@ -202,7 +203,15 @@ export const PageStage = memo(function PageStage({ pageId, zoom }: Props) {
         const w0 = b.w + pad * 2;
         const h0 = b.h + pad * 2;
         const local = pts.map((q) => ({ x: q.x - ox, y: q.y - oy }));
-        const el = makeDraw({ x: ox, y: oy, w: w0, h: h0, w0, h0, paths: [{ d: smoothPath(local), color: settings.color, width, tool: settings.tool as 'pen' }] });
+        const basePath = smoothPath(local);
+        const paths =
+          settings.tool === 'sketch'
+            ? [
+                { d: basePath, color: settings.color, width, tool: 'pen' as const },
+                { d: sketchSecondPass(local, 1.4), color: settings.color, width: Math.max(1, width * 0.72), tool: 'pen' as const },
+              ]
+            : [{ d: basePath, color: settings.color, width, tool: settings.tool as 'pen' }];
+        const el = makeDraw({ x: ox, y: oy, w: w0, h: h0, w0, h0, paths });
         editor.doc.undo.stopCapturing();
         editor.doc.addElement(pageId, el);
       },

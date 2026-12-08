@@ -10,8 +10,9 @@ export default function ToolsPanel() {
   const tools: { icon: string; title: string; text: string; run: () => void }[] = [
     { icon: 'check', title: 'Check the design', text: 'Text that is hard to read, too small, soft photos, missing alt text, things off the page. One click to fix.', run: () => editor.openPanel('check') },
     { icon: 'bulk', title: 'Bulk create', text: 'Paste a spreadsheet and get one page per row: name tags, certificates, menus.', run: () => editor.openPanel('bulk') },
+    { icon: 'bezier', title: 'Vectorize image', text: 'Trace any logo, photo or sketch into crisp multi-colour SVG paths for export.', run: () => editor.openPanel('vector') },
     { icon: 'wand', title: 'Remove background', text: image ? 'Cut the subject out of the selected photo.' : 'Select a photo first, then cut its subject out.', run: () => editor.openPanel('adjust') },
-    { icon: 'qr', title: 'QR code', text: 'A code for any link, in your colours. Vector, so it prints sharp.', run: () => editor.add([makeQr('https://opentempl.org')]) },
+    { icon: 'qr', title: 'QR code', text: 'A code for any link, in your colours. Vector, so it prints sharp.', run: () => editor.add([makeQr('https://github.com/jtgsystems/DESIGNER')]) },
     { icon: 'chart', title: 'Charts', text: 'Bar, line, pie and progress charts that stay editable.', run: () => editor.add([makeChart('column')]) },
     { icon: 'table', title: 'Table', text: 'Rows and columns with a header and stripes.', run: () => editor.add([makeTable()]) },
     { icon: 'history', title: 'Version history', text: 'Every ten minutes of work is saved as a version you can go back to.', run: () => editor.openPanel('history') },

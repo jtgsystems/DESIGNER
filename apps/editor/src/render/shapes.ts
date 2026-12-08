@@ -78,8 +78,75 @@ export function shapePath(kind: ShapeKind, w: number, h: number, radius = 0): st
       return `M0 ${f(h)} A${f(w / 2)} ${f(h)} 0 0 1 ${f(w)} ${f(h)} Z`;
     case 'triangle':
       return roundedPoly([[w / 2, 0], [w, h], [0, h]], radius);
+    case 'rightTriangle':
+      return roundedPoly([[0, 0], [w, h], [0, h]], radius);
     case 'diamond':
       return roundedPoly([[w / 2, 0], [w, h / 2], [w / 2, h], [0, h / 2]], radius);
+    case 'parallelogram':
+      return roundedPoly([[w * 0.18, 0], [w, 0], [w * 0.82, h], [0, h]], radius);
+    case 'trapezoid':
+      return roundedPoly([[w * 0.16, 0], [w * 0.84, 0], [w, h], [0, h]], radius);
+    case 'manualInput':
+      return roundedPoly([[0, h * 0.22], [w, 0], [w, h], [0, h]], radius);
+    case 'chamfer': {
+      const c = Math.min(w, h) * 0.18;
+      return roundedPoly([[c, 0], [w - c, 0], [w, c], [w, h - c], [w - c, h], [c, h], [0, h - c], [0, c]], radius * 0.4);
+    }
+    case 'note': {
+      const c = Math.min(w, h) * 0.22;
+      return roundedPoly([[0, 0], [w - c, 0], [w, c], [w, h], [0, h]], radius * 0.4);
+    }
+    case 'cylinder': {
+      const ry = Math.min(h * 0.16, w * 0.2);
+      return `M0 ${f(ry)} A${f(w / 2)} ${f(ry)} 0 0 1 ${f(w)} ${f(ry)} V${f(h - ry)} A${f(w / 2)} ${f(ry)} 0 0 1 0 ${f(h - ry)} Z`;
+    }
+    case 'document': {
+      const wave = h * 0.14;
+      return `M0 0 H${f(w)} V${f(h - wave)} C${f(w * 0.75)} ${f(h - wave * 2.1)} ${f(w * 0.62)} ${f(h + wave * 0.3)} ${f(w * 0.48)} ${f(h - wave * 0.7)} C${f(w * 0.32)} ${f(h - wave * 1.6)} ${f(w * 0.16)} ${f(h + wave * 0.4)} 0 ${f(h - wave * 0.6)} Z`;
+    }
+    case 'delay': {
+      const r = Math.min(w * 0.45, h / 2);
+      return `M0 0 H${f(w - r)} A${f(r)} ${f(h / 2)} 0 0 1 ${f(w - r)} ${f(h)} H0 Z`;
+    }
+    case 'display': {
+      const nose = w * 0.18;
+      const rx = Math.min(w * 0.24, h / 2);
+      return `M${f(nose)} 0 H${f(w - rx)} A${f(rx)} ${f(h / 2)} 0 0 1 ${f(w - rx)} ${f(h)} H${f(nose)} L0 ${f(h / 2)} Z`;
+    }
+    case 'banner':
+      return roundedPoly([[0, 0], [w, 0], [w * 0.86, h / 2], [w, h], [0, h]], radius * 0.4);
+    case 'shield':
+      return `M${f(w / 2)} 0 L${f(w)} ${f(h * 0.16)} V${f(h * 0.52)} C${f(w)} ${f(h * 0.78)} ${f(w * 0.72)} ${f(h * 0.93)} ${f(w / 2)} ${f(h)} C${f(w * 0.28)} ${f(h * 0.93)} 0 ${f(h * 0.78)} 0 ${f(h * 0.52)} V${f(h * 0.16)} Z`;
+    case 'callout': {
+      const r = Math.min(radius || Math.min(w, h) * 0.12, w / 4, h / 4);
+      const bh = h * 0.78;
+      return `M${f(r)} 0 H${f(w - r)} Q${f(w)} 0 ${f(w)} ${f(r)} V${f(bh - r)} Q${f(w)} ${f(bh)} ${f(w - r)} ${f(bh)} H${f(w * 0.6)} L${f(w * 0.5)} ${f(h)} L${f(w * 0.4)} ${f(bh)} H${f(r)} Q0 ${f(bh)} 0 ${f(bh - r)} V${f(r)} Q0 0 ${f(r)} 0 Z`;
+    }
+    case 'arrowLeft':
+      return roundedPoly(
+        [[w, h * 0.3], [w * 0.38, h * 0.3], [w * 0.38, 0], [0, h / 2], [w * 0.38, h], [w * 0.38, h * 0.7], [w, h * 0.7]],
+        radius,
+      );
+    case 'arrowUp':
+      return roundedPoly(
+        [[w * 0.3, h], [w * 0.3, h * 0.38], [0, h * 0.38], [w / 2, 0], [w, h * 0.38], [w * 0.7, h * 0.38], [w * 0.7, h]],
+        radius,
+      );
+    case 'arrowDown':
+      return roundedPoly(
+        [[w * 0.3, 0], [w * 0.7, 0], [w * 0.7, h * 0.62], [w, h * 0.62], [w / 2, h], [0, h * 0.62], [w * 0.3, h * 0.62]],
+        radius,
+      );
+    case 'arrowDouble':
+      return roundedPoly(
+        [
+          [0, h / 2], [w * 0.26, 0], [w * 0.26, h * 0.28], [w * 0.74, h * 0.28], [w * 0.74, 0],
+          [w, h / 2], [w * 0.74, h], [w * 0.74, h * 0.72], [w * 0.26, h * 0.72], [w * 0.26, h],
+        ],
+        radius,
+      );
+    case 'pentagonArrow':
+      return roundedPoly([[0, 0], [w * 0.78, 0], [w, h / 2], [w * 0.78, h], [0, h]], radius);
     case 'pentagon':
       return roundedPoly(regular(5, w, h), radius);
     case 'hexagon':
@@ -310,28 +377,52 @@ function arcToCubics(x0: number, y0: number, rx: number, ry: number, rot: number
   return out;
 }
 
-export const SHAPE_KINDS: { kind: ShapeKind; label: string }[] = [
-  { kind: 'rect', label: 'Square' },
-  { kind: 'pill', label: 'Pill' },
-  { kind: 'squircle', label: 'Squircle' },
-  { kind: 'ellipse', label: 'Circle' },
-  { kind: 'halfcircle', label: 'Half circle' },
-  { kind: 'arch', label: 'Arch' },
-  { kind: 'triangle', label: 'Triangle' },
-  { kind: 'diamond', label: 'Diamond' },
-  { kind: 'pentagon', label: 'Pentagon' },
-  { kind: 'hexagon', label: 'Hexagon' },
-  { kind: 'octagon', label: 'Octagon' },
-  { kind: 'star', label: 'Star' },
-  { kind: 'star4', label: 'Sparkle' },
-  { kind: 'burst', label: 'Burst' },
-  { kind: 'heart', label: 'Heart' },
-  { kind: 'arrow', label: 'Arrow' },
-  { kind: 'chevron', label: 'Chevron' },
-  { kind: 'cross', label: 'Plus' },
-  { kind: 'speech', label: 'Speech bubble' },
-  { kind: 'ticket', label: 'Ticket' },
-  { kind: 'flower', label: 'Flower' },
-  { kind: 'cloud', label: 'Cloud' },
-  { kind: 'blob', label: 'Blob' },
+export type ShapeGroup = 'basic' | 'flowchart' | 'arrows' | 'organic';
+
+export const SHAPE_KINDS: { kind: ShapeKind; label: string; group: ShapeGroup }[] = [
+  // Basic geometric
+  { kind: 'rect', label: 'Square', group: 'basic' },
+  { kind: 'pill', label: 'Pill', group: 'basic' },
+  { kind: 'squircle', label: 'Squircle', group: 'basic' },
+  { kind: 'ellipse', label: 'Circle', group: 'basic' },
+  { kind: 'halfcircle', label: 'Half circle', group: 'basic' },
+  { kind: 'arch', label: 'Arch', group: 'basic' },
+  { kind: 'triangle', label: 'Triangle', group: 'basic' },
+  { kind: 'rightTriangle', label: 'Right triangle', group: 'basic' },
+  { kind: 'diamond', label: 'Diamond', group: 'basic' },
+  { kind: 'pentagon', label: 'Pentagon', group: 'basic' },
+  { kind: 'hexagon', label: 'Hexagon', group: 'basic' },
+  { kind: 'octagon', label: 'Octagon', group: 'basic' },
+  { kind: 'cross', label: 'Plus', group: 'basic' },
+  // Flowchart & diagrams (draw.io / ISO 5807)
+  { kind: 'parallelogram', label: 'Data I/O', group: 'flowchart' },
+  { kind: 'cylinder', label: 'Database', group: 'flowchart' },
+  { kind: 'document', label: 'Document', group: 'flowchart' },
+  { kind: 'trapezoid', label: 'Manual op', group: 'flowchart' },
+  { kind: 'delay', label: 'Delay', group: 'flowchart' },
+  { kind: 'display', label: 'Display', group: 'flowchart' },
+  { kind: 'manualInput', label: 'Manual input', group: 'flowchart' },
+  { kind: 'note', label: 'Note card', group: 'flowchart' },
+  { kind: 'chamfer', label: 'Tech card', group: 'flowchart' },
+  { kind: 'shield', label: 'Shield', group: 'flowchart' },
+  { kind: 'callout', label: 'Callout', group: 'flowchart' },
+  { kind: 'speech', label: 'Speech bubble', group: 'flowchart' },
+  { kind: 'banner', label: 'Banner', group: 'flowchart' },
+  // Arrows & step chevrons
+  { kind: 'arrow', label: 'Right arrow', group: 'arrows' },
+  { kind: 'arrowLeft', label: 'Left arrow', group: 'arrows' },
+  { kind: 'arrowUp', label: 'Up arrow', group: 'arrows' },
+  { kind: 'arrowDown', label: 'Down arrow', group: 'arrows' },
+  { kind: 'arrowDouble', label: 'Two-way arrow', group: 'arrows' },
+  { kind: 'chevron', label: 'Chevron', group: 'arrows' },
+  { kind: 'pentagonArrow', label: 'Step arrow', group: 'arrows' },
+  // Badges & organic
+  { kind: 'star', label: 'Star', group: 'organic' },
+  { kind: 'star4', label: 'Sparkle', group: 'organic' },
+  { kind: 'burst', label: 'Burst', group: 'organic' },
+  { kind: 'heart', label: 'Heart', group: 'organic' },
+  { kind: 'ticket', label: 'Ticket', group: 'organic' },
+  { kind: 'flower', label: 'Flower', group: 'organic' },
+  { kind: 'cloud', label: 'Cloud', group: 'organic' },
+  { kind: 'blob', label: 'Blob', group: 'organic' },
 ];

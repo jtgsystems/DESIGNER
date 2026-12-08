@@ -11,6 +11,7 @@ export type PanelId =
   | 'photos'
   | 'uploads'
   | 'draw'
+  | 'vector'
   | 'brand'
   | 'layers'
   | 'apps'
@@ -44,7 +45,7 @@ export interface Guide {
 }
 
 export interface DrawSettings {
-  tool: 'pen' | 'marker' | 'highlighter' | 'glow' | 'eraser';
+  tool: 'pen' | 'sketch' | 'marker' | 'highlighter' | 'glow' | 'eraser';
   color: string;
   width: number;
 }

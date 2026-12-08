@@ -61,7 +61,32 @@ export async function placePhoto(editor: Editor, item: Extract<LibraryItem, { ki
 export function addLibraryItem(editor: Editor, item: LibraryItem, at?: Point, overId?: Id | null) {
   switch (item.kind) {
     case 'shape': {
-      const wide: Partial<Record<string, [number, number]>> = { pill: [360, 140], halfcircle: [320, 160], ticket: [360, 200], speech: [320, 260], arch: [240, 320], arrow: [320, 200], chevron: [300, 200] };
+      const wide: Partial<Record<string, [number, number]>> = {
+        pill: [360, 140],
+        halfcircle: [320, 160],
+        ticket: [360, 200],
+        speech: [320, 260],
+        callout: [320, 240],
+        arch: [240, 320],
+        arrow: [320, 200],
+        arrowLeft: [320, 200],
+        arrowDouble: [360, 180],
+        arrowUp: [200, 320],
+        arrowDown: [200, 320],
+        chevron: [300, 200],
+        pentagonArrow: [320, 160],
+        parallelogram: [320, 180],
+        trapezoid: [320, 180],
+        cylinder: [220, 280],
+        document: [280, 220],
+        delay: [300, 180],
+        display: [320, 180],
+        manualInput: [300, 180],
+        note: [260, 260],
+        banner: [340, 160],
+        shield: [240, 280],
+        chamfer: [320, 200],
+      };
       const [w, h] = wide[item.shape] ?? [240, 240];
       const s = makeShape(item.shape, { w, h, fill: { type: 'solid', color: item.color ?? COBALT } });
       editor.add([editor.fitToPage(s, 0.3)], { at });
