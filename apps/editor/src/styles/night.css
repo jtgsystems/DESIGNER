@@ -318,7 +318,6 @@ input[type='range'] {
   border-right: 0;
   border-radius: var(--rad-lg);
   margin: 0;
-  transition: width 0.24s var(--ease), margin 0.24s var(--ease);
 }
 .panel.is-open {
   margin: 0 8px 8px 0;

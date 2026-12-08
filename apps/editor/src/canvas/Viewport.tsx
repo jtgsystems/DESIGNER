@@ -23,22 +23,37 @@ export function Viewport() {
   const [panning, setPanning] = useState(false);
   const space = useRef(false);
 
-  // Fit the page into the viewport whenever its size or the window changes.
-  const fit = useCallback(() => {
-    const el = ref.current;
-    if (!el) return;
-    const narrow = el.clientWidth < 700;
-    const pad = view === 'grid' ? 120 : narrow ? 150 : 180;
-    const z = Math.min((el.clientWidth - (narrow ? 32 : 136)) / meta.w, (el.clientHeight - pad) / meta.h);
-    const next = Math.max(ZOOM_MIN, Math.min(view === 'grid' ? 0.4 : 2, z * (view === 'grid' ? 0.42 : 1)));
-    if (Math.abs(next - editor.state.zoom) < 0.002) return;
-    editor.ui.set({ zoom: next });
-  }, [editor, meta.w, meta.h, view]);
+  const lastBox = useRef<{ w: number; h: number }>({ w: 0, h: 0 });
+
+  // Fit the page into the viewport whenever its outer box or page size changes.
+  // Use offsetWidth/offsetHeight (with fixed scrollbar margin) rather than
+  // clientWidth/clientHeight so classic Linux scrollbars appearing/disappearing
+  // can never trigger a ResizeObserver zoom oscillation loop.
+  const fit = useCallback(
+    (force = false) => {
+      const el = ref.current;
+      if (!el) return;
+      const ow = el.offsetWidth;
+      const oh = el.offsetHeight;
+      if (!ow || !oh) return;
+      if (!force && Math.abs(ow - lastBox.current.w) < 2 && Math.abs(oh - lastBox.current.h) < 2) return;
+      lastBox.current = { w: ow, h: oh };
+      const availW = Math.max(120, ow - 16);
+      const availH = Math.max(120, oh - 16);
+      const narrow = availW < 700;
+      const pad = view === 'grid' ? 120 : narrow ? 150 : 180;
+      const z = Math.min((availW - (narrow ? 32 : 136)) / meta.w, (availH - pad) / meta.h);
+      const next = Math.max(ZOOM_MIN, Math.min(view === 'grid' ? 0.4 : 2, z * (view === 'grid' ? 0.42 : 1)));
+      if (Math.abs(next - editor.state.zoom) < 0.002) return;
+      editor.ui.set({ zoom: next });
+    },
+    [editor, meta.w, meta.h, view],
+  );
 
   useLayoutEffect(() => {
     if (!autoFit) return;
-    fit();
-    const ro = new ResizeObserver(() => editor.state.autoFit && fit());
+    fit(true);
+    const ro = new ResizeObserver(() => editor.state.autoFit && fit(false));
     if (ref.current) ro.observe(ref.current);
     return () => ro.disconnect();
   }, [autoFit, fit, editor]);
@@ -46,7 +61,7 @@ export function Viewport() {
   useEffect(() => {
     const onFit = () => {
       editor.ui.set({ autoFit: true });
-      fit();
+      fit(true);
       requestAnimationFrame(() => {
         const node = ref.current?.querySelector(`[data-page-wrap="${editor.state.activePageId}"]`) as HTMLElement | null;
         if (node && ref.current) ref.current.scrollTo({ top: Math.max(0, node.offsetTop - 92), left: 0 });

@@ -464,7 +464,6 @@ input[type='range']:active::-webkit-slider-thumb {
 .panel {
   width: 0;
   overflow: hidden;
-  transition: width 0.24s var(--ease);
   background: var(--sheet);
   border-right: 1px solid var(--line);
   z-index: 15;
@@ -559,6 +558,7 @@ input[type='range']:active::-webkit-slider-thumb {
   flex: 1;
   overflow: auto;
   overscroll-behavior: contain;
+  scrollbar-gutter: stable;
   position: relative;
   background-color: var(--paper);
   scrollbar-width: thin;
@@ -850,7 +850,6 @@ input[type='range']:active::-webkit-slider-thumb {
   background: var(--sheet);
   border-radius: 10px;
   box-shadow: var(--shadow-2), 0 0 0 1px rgba(11, 11, 13, 0.06);
-  animation: pop-in 0.16s var(--ease);
 }
 .quickbar.is-below {
   transform: translate(-50%, 0);
@@ -1021,7 +1020,6 @@ input[type='range']:active::-webkit-slider-thumb {
   max-width: calc(100% - 24px);
   overflow-x: auto;
   scrollbar-width: none;
-  animation: ctx-in 0.2s var(--ease);
 }
 @keyframes ctx-in {
   from {

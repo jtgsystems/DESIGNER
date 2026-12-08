@@ -25,7 +25,6 @@ export function ContextToolbar() {
     <div className="ctxbar-row">
       <div
         className="ctxbar"
-        key={one ? one.type : els.length ? 'multi' : 'page'}
         // While editing text, toolbar clicks must not steal the text selection.
         onMouseDown={(e) => editing && (e.target as HTMLElement).tagName !== 'INPUT' && (e.target as HTMLElement).tagName !== 'SELECT' && e.preventDefault()}
       >
