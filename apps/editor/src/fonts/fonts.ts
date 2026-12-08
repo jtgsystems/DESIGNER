@@ -1,19 +1,67 @@
-import list from './google-fonts.json';
+import googleList from './google-fonts.json';
+import studioList from './studio-fonts.json';
 
 export type FontCategory = 'sans' | 'serif' | 'display' | 'hand' | 'mono';
+export type FontSource = 'studio' | 'google' | 'custom';
+
+export interface BundledFace {
+  file: string;
+  weight: string;
+  style: string;
+  unicodeRange?: string;
+}
 
 export interface FontInfo {
   family: string;
   category: FontCategory;
   weights: number[];
   italic: boolean;
+  source: FontSource;
+  foundry?: string;
+  tag?: string;
+  faces?: BundledFace[];
 }
 
-export const FONTS: FontInfo[] = (list as [string, FontCategory, number[], number][]).map(
-  ([family, category, weights, italic]) => ({ family, category, weights, italic: !!italic }),
-);
+interface RawStudioFont {
+  family: string;
+  category: FontCategory;
+  weights: number[];
+  italic: boolean;
+  foundry: string;
+  tag: string;
+  faces: BundledFace[];
+}
 
-const byFamily = new Map(FONTS.map((f) => [f.family, f]));
+export const STUDIO_FONTS: FontInfo[] = (studioList as RawStudioFont[]).map((f) => ({
+  family: f.family,
+  category: f.category,
+  weights: f.weights,
+  italic: f.italic,
+  source: 'studio' as const,
+  foundry: f.foundry,
+  tag: f.tag,
+  faces: f.faces,
+}));
+
+const studioNames = new Set(STUDIO_FONTS.map((f) => f.family));
+
+const GOOGLE_FONTS: FontInfo[] = (googleList as [string, FontCategory, number[], number][])
+  .filter(([family]) => !studioNames.has(family))
+  .map(([family, category, weights, italic]) => ({
+    family,
+    category,
+    weights,
+    italic: !!italic,
+    source: 'google' as const,
+  }));
+
+// Curated offline Studio fonts come first so the best display, editorial and
+// neo-grotesk families are immediately reachable without scrolling past thousands
+// of Google Fonts entries.
+export const FONTS: FontInfo[] = [...STUDIO_FONTS, ...GOOGLE_FONTS];
+
+const byFamily = new Map<string, FontInfo>(FONTS.map((f) => [f.family, f]));
+const dynamicCssProviders = new Map<string, () => Promise<string>>();
 
 export function fontInfo(family: string): FontInfo | undefined {
   return byFamily.get(family);
@@ -34,17 +82,56 @@ export const WEIGHT_NAMES: Record<number, string> = {
 
 export function nearestWeight(family: string, weight: number) {
   const info = byFamily.get(family);
-  if (!info) return weight;
+  if (!info || !info.weights.length) return weight;
   return info.weights.reduce((best, w) => (Math.abs(w - weight) < Math.abs(best - weight) ? w : best), info.weights[0]);
 }
 
-function cssUrl(family: string) {
+export function searchFonts(query: string, category: FontCategory | 'all' | 'studio' | 'custom' = 'all'): FontInfo[] {
+  const ql = query.trim().toLowerCase();
+  return FONTS.filter((f) => {
+    if (category === 'studio' && f.source !== 'studio') return false;
+    if (category === 'custom' && f.source !== 'custom') return false;
+    if (category !== 'all' && category !== 'studio' && category !== 'custom' && f.category !== category) return false;
+    if (!ql) return true;
+    if (f.family.toLowerCase().includes(ql)) return true;
+    if (f.foundry?.toLowerCase().includes(ql)) return true;
+    if (f.tag?.toLowerCase().includes(ql)) return true;
+    return false;
+  });
+}
+
+function baseUrl() {
+  const b = (import.meta as unknown as { env?: { BASE_URL?: string } }).env?.BASE_URL ?? './';
+  return b.endsWith('/') ? b : `${b}/`;
+}
+
+function googleCssUrl(family: string) {
   const info = byFamily.get(family);
   const weights = info?.weights.length ? info.weights : [400, 700];
   const axes = info?.italic
     ? `ital,wght@${[...weights.map((w) => `0,${w}`), ...weights.map((w) => `1,${w}`)].join(';')}`
     : `wght@${weights.join(';')}`;
   return `https://fonts.googleapis.com/css2?family=${encodeURIComponent(family).replace(/%20/g, '+')}:${axes}&display=swap`;
+}
+
+function bundledFaceCss(info: FontInfo): string {
+  const prefix = baseUrl();
+  return (info.faces ?? [])
+    .map((face) => {
+      const range = face.unicodeRange ? ` unicode-range: ${face.unicodeRange};` : '';
+      return `@font-face { font-family: '${info.family.replace(/'/g, "\\'")}'; src: url('${prefix}${face.file}') format('woff2'); font-weight: ${face.weight}; font-style: ${face.style}; font-display: swap;${range} }`;
+    })
+    .join('\n');
+}
+
+const injectedBundled = new Set<string>();
+function injectBundledFont(info: FontInfo) {
+  if (injectedBundled.has(info.family) || typeof document === 'undefined') return;
+  injectedBundled.add(info.family);
+  const style = document.createElement('style');
+  style.dataset.bundledFont = info.family;
+  style.textContent = bundledFaceCss(info);
+  document.head.appendChild(style);
 }
 
 const requested = new Map<string, Promise<void>>();
@@ -60,29 +147,63 @@ export function onFontsChange(l: () => void) {
   return () => listeners.delete(l);
 }
 
-function bump() {
+export function bumpFonts() {
   version++;
   listeners.forEach((l) => l());
 }
 
-// Load a family from Google Fonts (all weights). Resolves once the requested
-// face is usable for measuring, so text layout can re-run.
+// Register a user-uploaded custom font into the live catalog and export embedder.
+export function registerDynamicFont(info: FontInfo, cssProvider: () => Promise<string>) {
+  const existingIdx = FONTS.findIndex((f) => f.family === info.family);
+  if (existingIdx >= 0) FONTS.splice(existingIdx, 1);
+  FONTS.unshift(info);
+  byFamily.set(info.family, info);
+  dynamicCssProviders.set(info.family, cssProvider);
+  sheets.delete(info.family);
+  requested.delete(info.family);
+  bumpFonts();
+}
+
+export function unregisterDynamicFont(family: string) {
+  const idx = FONTS.findIndex((f) => f.family === family && f.source === 'custom');
+  if (idx >= 0) FONTS.splice(idx, 1);
+  if (byFamily.get(family)?.source === 'custom') byFamily.delete(family);
+  dynamicCssProviders.delete(family);
+  sheets.delete(family);
+  requested.delete(family);
+  bumpFonts();
+}
+
+// Load a family (from bundled offline WOFF2, custom IndexedDB face, or Google Fonts).
+// Resolves once the requested face is usable for measuring, so text layout can re-run.
 export function ensureFont(family: string, weight = 400, italic = false): Promise<void> {
-  const key = family;
-  let p = requested.get(key);
+  const info = byFamily.get(family);
+  if (!info) return Promise.resolve();
+
+  if (info.source === 'custom') {
+    return Promise.resolve();
+  }
+
+  let p = requested.get(family);
   if (!p) {
-    p = new Promise<void>((resolve) => {
-      if (!byFamily.has(family)) return resolve();
-      const link = document.createElement('link');
-      link.rel = 'stylesheet';
-      link.href = cssUrl(family);
-      link.onload = () => resolve();
-      link.onerror = () => resolve();
-      document.head.appendChild(link);
-    });
-    requested.set(key, p);
+    if (info.source === 'studio') {
+      injectBundledFont(info);
+      p = Promise.resolve();
+    } else {
+      p = new Promise<void>((resolve) => {
+        if (typeof document === 'undefined') return resolve();
+        const link = document.createElement('link');
+        link.rel = 'stylesheet';
+        link.href = googleCssUrl(family);
+        link.onload = () => resolve();
+        link.onerror = () => resolve();
+        document.head.appendChild(link);
+      });
+    }
+    requested.set(family, p);
   }
   return p.then(async () => {
+    if (typeof document === 'undefined' || !document.fonts) return;
     const spec = `${italic ? 'italic ' : ''}${weight} 32px "${family}"`;
     if (document.fonts.check(spec)) return;
     try {
@@ -90,7 +211,7 @@ export function ensureFont(family: string, weight = 400, italic = false): Promis
     } catch {
       /* offline: fall back silently */
     }
-    bump();
+    bumpFonts();
   });
 }
 
@@ -98,12 +219,19 @@ export function preloadFonts(families: Iterable<string>) {
   return Promise.all([...new Set(families)].map((f) => ensureFont(f)));
 }
 
-// Preview fonts in the font menu without loading every weight: only the text
-// needed to draw the family name.
+// Preview fonts in the font menu without loading every weight for remote Google
+// families; bundled Studio and custom fonts are local and instant.
 const previewed = new Set<string>();
 export function previewFont(family: string) {
-  if (previewed.has(family)) return;
+  if (previewed.has(family) || typeof document === 'undefined') return;
+  const info = byFamily.get(family);
+  if (!info) return;
   previewed.add(family);
+  if (info.source === 'custom') return;
+  if (info.source === 'studio') {
+    injectBundledFont(info);
+    return;
+  }
   const link = document.createElement('link');
   link.rel = 'stylesheet';
   link.href = `https://fonts.googleapis.com/css2?family=${encodeURIComponent(family).replace(/%20/g, '+')}&text=${encodeURIComponent(family)}&display=swap`;
@@ -116,6 +244,7 @@ const files = new Map<string, Promise<string>>();
 
 async function toDataUrl(url: string) {
   const res = await fetch(url);
+  if (!res.ok) throw new Error(`HTTP ${res.status} fetching ${url}`);
   const blob = await res.blob();
   return await new Promise<string>((resolve) => {
     const r = new FileReader();
@@ -133,21 +262,63 @@ function unicodeRanges(face: string): [number, number][] {
   });
 }
 
+function rangeMatchesText(unicodeRange: string | undefined, used: number[]): boolean {
+  if (!unicodeRange) return true;
+  const ranges = unicodeRanges(`unicode-range:${unicodeRange};`);
+  const has = (cp: number) => ranges.some(([a, b]) => cp >= a && cp <= b);
+  return has(0x41) || used.some(has);
+}
+
 // CSS with @font-face rules whose sources are inlined as data URLs, so an SVG
-// drawn into a canvas (which cannot fetch) still has its fonts. Google splits a
-// family into pieces by script; the Latin piece always comes along, and any other
-// piece only when the text needs it (Korean and Japanese families have a hundred).
+// drawn into a canvas (which cannot fetch) still has its fonts. Works for:
+//   1. User-uploaded custom fonts (from IndexedDB bytes)
+//   2. Bundled offline Studio WOFF2 fonts (from ./fonts/)
+//   3. Remote Google Fonts (split by script, Latin always kept)
 export async function embeddedFontCss(family: string, text = ''): Promise<string> {
-  if (!byFamily.has(family)) return '';
+  const customProvider = dynamicCssProviders.get(family);
+  if (customProvider) {
+    try {
+      return await customProvider();
+    } catch {
+      return '';
+    }
+  }
+  const info = byFamily.get(family);
+  if (!info) return '';
+
+  const used = [...new Set([...text].map((c) => c.codePointAt(0)!))];
+
+  if (info.source === 'studio' && info.faces?.length) {
+    try {
+      const prefix = baseUrl();
+      const kept = info.faces.filter((face) => rangeMatchesText(face.unicodeRange, used));
+      const out = await Promise.all(
+        kept.map(async (face) => {
+          const url = `${prefix}${face.file}`;
+          let data = files.get(url);
+          if (!data) {
+            data = toDataUrl(url);
+            data.catch(() => files.delete(url));
+            files.set(url, data);
+          }
+          const range = face.unicodeRange ? ` unicode-range: ${face.unicodeRange};` : '';
+          return `@font-face { font-family: '${info.family.replace(/'/g, "\\'")}'; src: url('${await data}') format('woff2'); font-weight: ${face.weight}; font-style: ${face.style};${range} }`;
+        }),
+      );
+      return out.join('\n');
+    } catch {
+      return '';
+    }
+  }
+
   try {
     let sheet = sheets.get(family);
     if (!sheet) {
-      sheet = fetch(cssUrl(family)).then((r) => r.text());
+      sheet = fetch(googleCssUrl(family)).then((r) => r.text());
       sheet.catch(() => sheets.delete(family));
       sheets.set(family, sheet);
     }
     const faces = (await sheet).match(/@font-face\s*{[^}]*}/g) ?? [];
-    const used = [...new Set([...text].map((c) => c.codePointAt(0)!))];
     const kept = faces.filter((f) => {
       const ranges = unicodeRanges(f);
       const has = (cp: number) => ranges.some(([a, b]) => cp >= a && cp <= b);

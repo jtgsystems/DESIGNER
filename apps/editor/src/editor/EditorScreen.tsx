@@ -87,7 +87,7 @@ export function EditorScreen({ id }: { id: string }) {
       stopVersions = startAutoVersions(opened.doc);
       openRequestedPanel(editor);
       setState({ open: opened, editor });
-      document.title = `${opened.doc.snapshot.meta.title} · OpenTempl`;
+      document.title = `${opened.doc.snapshot.meta.title} · DESIGNER`;
     })();
     return () => {
       cancelled = true;

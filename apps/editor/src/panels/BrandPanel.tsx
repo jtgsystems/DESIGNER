@@ -137,11 +137,38 @@ export default function BrandPanel() {
                 updateKit(kit.id, { fonts: { ...kit.fonts, [role]: e.target.value } });
               }}
             >
-              {FONTS.slice(0, 400).map((f) => (
-                <option key={f.family} value={f.family}>
-                  {f.family}
-                </option>
-              ))}
+              {(() => {
+                const custom = FONTS.filter((f) => f.source === 'custom');
+                const studio = FONTS.filter((f) => f.source === 'studio');
+                const google = FONTS.filter((f) => f.source === 'google');
+                return (
+                  <>
+                    {custom.length ? (
+                      <optgroup label="Custom fonts">
+                        {custom.map((f) => (
+                          <option key={f.family} value={f.family}>
+                            {f.family}
+                          </option>
+                        ))}
+                      </optgroup>
+                    ) : null}
+                    <optgroup label="Studio fonts (offline)">
+                      {studio.map((f) => (
+                        <option key={f.family} value={f.family}>
+                          {f.family}
+                        </option>
+                      ))}
+                    </optgroup>
+                    <optgroup label="Google fonts">
+                      {google.map((f) => (
+                        <option key={f.family} value={f.family}>
+                          {f.family}
+                        </option>
+                      ))}
+                    </optgroup>
+                  </>
+                );
+              })()}
             </select>
           </div>
         ))}

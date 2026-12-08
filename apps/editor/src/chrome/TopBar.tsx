@@ -160,7 +160,7 @@ export function TopBar() {
           e.stopPropagation();
           if (e.key === 'Enter') (e.target as HTMLInputElement).blur();
         }}
-        onBlur={() => (document.title = `${editor.s.meta.title} · OpenTempl`)}
+        onBlur={() => (document.title = `${editor.s.meta.title} · DESIGNER`)}
         aria-label="Design title"
       />
       <span className="saved">

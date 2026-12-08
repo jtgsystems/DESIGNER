@@ -60,7 +60,7 @@ export function Studio({ query }: { query: string }) {
   const brand = useBrand();
 
   useEffect(() => {
-    document.title = 'Generate · OpenTempl';
+    document.title = 'Generate · DESIGNER';
     loadLooks().then(setLooks);
     return onSettingsChange(() => setKeyed(hasKey())) as () => void;
   }, []);

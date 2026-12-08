@@ -5,7 +5,7 @@ import { listUploads, onUploadsChange, removeUpload } from '../io/uploads';
 import type { Asset } from '../doc/types';
 import { Icon } from '../ui/icons';
 import { Section } from './controls';
-import { addCustomFont, listCustomFonts } from '../fonts/custom';
+import { addCustomFont, listCustomFonts, removeCustomFont } from '../fonts/custom';
 
 export default function UploadsPanel() {
   const editor = useEditor();
@@ -105,7 +105,18 @@ export default function UploadsPanel() {
         </button>
         {fonts.map((f) => (
           <div key={f} className="menu-item" style={{ fontFamily: `"${f}"`, fontSize: 17 }}>
-            {f}
+            <span style={{ flex: 1, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{f}</span>
+            <button
+              className="icon-btn"
+              title={`Remove ${f}`}
+              onClick={async () => {
+                await removeCustomFont(f);
+                setFonts(await listCustomFonts());
+                editor.toast(`Removed ${f}`);
+              }}
+            >
+              <Icon name="trash" size={14} />
+            </button>
           </div>
         ))}
       </Section>

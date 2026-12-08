@@ -18,7 +18,7 @@ const GROUPS = ['Social', 'Print', 'Slides', 'Video', 'Web', 'Personal'];
 // panel in a fresh design; tools without one start a blank design.
 const TOOLS: { icon: string; name: string; text: string; panel?: string }[] = [
   { icon: 'templates', name: 'Templates', text: '337 templates in 34 styles. Every part can be changed.', panel: 'templates' },
-  { icon: 'text', name: 'Text', text: 'Headings, text styles and the whole Google Fonts library.', panel: 'text' },
+  { icon: 'text', name: 'Text', text: 'Headings, studio font pairs, 40 bundled offline designer fonts, Google Fonts and custom uploads.', panel: 'text' },
   { icon: 'photos', name: 'Photos', text: 'A free photo library, and your own pictures.', panel: 'photos' },
   { icon: 'elements', name: 'Elements', text: 'Shapes, lines, icons, stickers and frames.', panel: 'elements' },
   { icon: 'draw', name: 'Draw', text: 'Pen, marker and highlighter, right on the page.', panel: 'draw' },
@@ -51,7 +51,7 @@ export function Start() {
   const [h, setH] = useState(900);
 
   useEffect(() => {
-    document.title = 'Start a design · OpenTempl';
+    document.title = 'Start a design · DESIGNER';
     loadTemplateIndex().then(setIndex);
   }, []);
 
@@ -71,7 +71,7 @@ export function Start() {
   return (
     <div className="home start">
       <header className="home-top">
-        <a className="home-brand" href="#/" aria-label="OpenTempl home">
+        <a className="home-brand" href="#/" aria-label="DESIGNER home">
           <Wordmark size={21} />
         </a>
         <nav className="home-nav">

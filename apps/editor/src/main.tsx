@@ -4,6 +4,10 @@ import './styles/app.css';
 import './styles/night.css';
 import { applyTheme } from './ui/theme';
 import { pingOncePerDay } from './stats/client';
+import { ensureFont } from './fonts/fonts';
+
+// Load bundled offline UI grotesk immediately so chrome never flashes or needs internet.
+ensureFont('Host Grotesk');
 
 // The font stylesheet loads as print so it never blocks the first paint; the site's
 // content policy refuses inline handlers, so it is switched on from here.

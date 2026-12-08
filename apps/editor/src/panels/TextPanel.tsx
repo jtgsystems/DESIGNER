@@ -17,6 +17,36 @@ const t = (p: Partial<TextElement>): Partial<TextElement> => ({ effect: NO_EFFEC
 
 export const COMBOS: Combo[] = [
   {
+    name: 'Studio launch',
+    els: [
+      t({ text: 'NEW\nEDITION', fontFamily: 'Clash Display', fontSize: 112, fontWeight: 600, lineHeight: 0.92, letterSpacing: -20, w: 560, x: 0, y: 0, align: 'left' }),
+      t({ text: 'Crafted in small batches · Available now', fontFamily: 'Satoshi', fontSize: 24, fontWeight: 500, w: 560, x: 4, y: 214 }),
+    ],
+  },
+  {
+    name: 'Editorial cover',
+    els: [
+      t({ text: 'AUTUMN ISSUE', fontFamily: 'General Sans', fontSize: 16, fontWeight: 600, letterSpacing: 360, w: 560, x: 0, y: 0, align: 'center' }),
+      t({ text: 'Quiet Luxury', fontFamily: 'Boska', fontSize: 102, fontWeight: 700, lineHeight: 0.96, w: 560, x: 0, y: 34, align: 'center' }),
+      t({ text: 'Architecture, light and objects built to endure', fontFamily: 'General Sans', fontSize: 22, fontWeight: 400, w: 560, x: 0, y: 146, align: 'center' }),
+    ],
+  },
+  {
+    name: 'Agency keynote',
+    els: [
+      t({ text: 'DESIGN\nSYSTEMS', fontFamily: 'Cabinet Grotesk', fontSize: 108, fontWeight: 800, lineHeight: 0.92, letterSpacing: -30, w: 580, x: 0, y: 0, align: 'left' }),
+      t({ text: 'Scalable typography & brand craft · Q4 Summit', fontFamily: 'Switzer', fontSize: 24, fontWeight: 500, w: 580, x: 4, y: 206 }),
+    ],
+  },
+  {
+    name: 'Technical spec',
+    els: [
+      t({ text: 'RELEASE 2.0', fontFamily: 'Geist Mono', fontSize: 18, fontWeight: 600, letterSpacing: 220, w: 560, x: 0, y: 0, color: COBALT }),
+      t({ text: 'Built for speed.', fontFamily: 'Geist', fontSize: 88, fontWeight: 700, lineHeight: 1, letterSpacing: -35, w: 620, x: 0, y: 32 }),
+      t({ text: 'Zero latency · Offline first · Precision vectors', fontFamily: 'Geist Mono', fontSize: 20, fontWeight: 400, w: 580, x: 2, y: 132, color: '#4A4A55' }),
+    ],
+  },
+  {
     name: 'Opening night',
     els: [
       t({ text: 'OPENING\nNIGHT', fontFamily: 'Anton', fontSize: 120, lineHeight: 0.92, letterSpacing: 10, w: 520, x: 0, y: 0, align: 'center' }),

@@ -41,7 +41,7 @@ export const SHOW_SOURCE = REPO_PUBLIC || import.meta.env.DEV;
 export function GitHubLink({ label = false }: { label?: boolean }) {
   if (!SHOW_SOURCE) return null;
   return (
-    <a className="gh-link" href={REPO_URL} target="_blank" rel="noreferrer" aria-label="OpenTempl on GitHub" title="OpenTempl on GitHub">
+    <a className="gh-link" href={REPO_URL} target="_blank" rel="noreferrer" aria-label="DESIGNER on GitHub" title="DESIGNER on GitHub">
       <GitHubMark />
       {label ? 'GitHub' : null}
     </a>

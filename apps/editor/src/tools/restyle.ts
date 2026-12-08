@@ -12,6 +12,12 @@ export interface Palette {
 }
 
 export const PALETTES: Palette[] = [
+  { name: 'Swiss Cobalt', colors: ['#0B0B0D', COBALT, '#5B6BFF', '#E4E7F5', '#FAFAFC'] },
+  { name: 'Obsidian Gold', colors: ['#0D0D10', '#23201B', '#C9A24B', '#E8D9B5', '#FAF7F0'] },
+  { name: 'Editorial Noir', colors: ['#111113', '#36363C', '#9E9EA8', '#E9E8E4', '#FAF9F6'] },
+  { name: 'Espresso Sage', colors: ['#1F1B18', '#4F5D4E', '#97A894', '#E2E6DE', '#F7F7F2'] },
+  { name: 'Acid Studio', colors: ['#0A0B0D', '#23272E', '#CCFF00', '#B6C0CC', '#F4F6F8'] },
+  { name: 'Studio Terracotta', colors: ['#281711', '#B34A2D', '#E08A63', '#F0D5C4', '#FCF6F1'] },
   { name: 'Harbour', colors: ['#0B1F33', '#1F4E6B', '#6FA3B8', '#E7D9C4', '#F6F1E8'] },
   { name: 'Fika', colors: ['#3B2416', '#8A5A3C', '#D9A86C', '#F3E2C7', '#FFF9F0'] },
   { name: 'Midsummer', colors: ['#1D3B2A', '#3E7C4F', '#F2C14E', '#F78764', '#FDF6E3'] },
@@ -38,6 +44,18 @@ export interface FontPair {
 }
 
 export const FONT_PAIRS: FontPair[] = [
+  { name: 'Swiss Neo', heading: 'Clash Display', headingWeight: 600, body: 'Satoshi' },
+  { name: 'Luxury Vogue', heading: 'Boska', headingWeight: 700, body: 'General Sans' },
+  { name: 'Modern Mag', heading: 'Instrument Serif', headingWeight: 400, body: 'Satoshi' },
+  { name: 'Agency Bold', heading: 'Cabinet Grotesk', headingWeight: 800, body: 'Switzer' },
+  { name: 'Tech Minimal', heading: 'Geist', headingWeight: 700, body: 'Geist Mono' },
+  { name: 'Dramatic', heading: 'Melodrama', headingWeight: 600, body: 'General Sans' },
+  { name: 'Futurist', heading: 'Panchang', headingWeight: 700, body: 'Clash Grotesk' },
+  { name: 'Industrial', heading: 'Tanker', headingWeight: 400, body: 'Switzer' },
+  { name: 'Literary', heading: 'Zodiak', headingWeight: 700, body: 'Gambetta' },
+  { name: 'Refined', heading: 'Plus Jakarta Sans', headingWeight: 700, body: 'Satoshi' },
+  { name: 'Avant Garde', heading: 'Syne', headingWeight: 800, body: 'Space Grotesk' },
+  { name: 'Studio', heading: 'Bricolage Grotesque', headingWeight: 700, body: 'Instrument Sans' },
   { name: 'Grotesk', heading: 'Host Grotesk', headingWeight: 700, body: 'Host Grotesk' },
   { name: 'Editorial', heading: 'Fraunces', headingWeight: 600, body: 'Source Sans 3' },
   { name: 'Swiss', heading: 'Archivo', headingWeight: 800, body: 'Archivo' },
@@ -48,7 +66,6 @@ export const FONT_PAIRS: FontPair[] = [
   { name: 'Poster', heading: 'Bebas Neue', headingWeight: 400, body: 'Work Sans' },
   { name: 'Soft serif', heading: 'DM Serif Display', headingWeight: 400, body: 'DM Sans' },
   { name: 'Loud', heading: 'Unbounded', headingWeight: 800, body: 'Manrope' },
-  { name: 'Studio', heading: 'Bricolage Grotesque', headingWeight: 700, body: 'Instrument Sans' },
   { name: 'Plex', heading: 'IBM Plex Sans', headingWeight: 600, body: 'IBM Plex Mono' },
 ];
 

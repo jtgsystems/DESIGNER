@@ -1,8 +1,8 @@
 {
-  "name": "opentempl",
+  "name": "designer",
   "private": true,
-  "version": "0.1.0",
-  "description": "A free design app for posters, social posts and slides.",
+  "version": "0.2.0",
+  "description": "DESIGNER — offline-first studio design app with bundled Fontshare & OFL typography (forked from OpenTempl, MIT).",
   "license": "MIT",
   "workspaces": [
     "apps/*"
@@ -11,6 +11,7 @@
     "dev": "npm run dev -w @opentempl/editor",
     "dev:site": "npm run dev -w @opentempl/site",
     "build": "npm run build -w @opentempl/site && npm run build -w @opentempl/editor",
+    "fonts:fetch": "node scripts/fetch-studio-fonts.mjs",
     "preview": "npx vite preview --outDir dist --port 4173",
     "typecheck": "npm run typecheck -w @opentempl/editor",
     "test": "npm test -w @opentempl/editor"

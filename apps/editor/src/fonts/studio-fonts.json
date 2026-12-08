@@ -1,0 +1,1188 @@
+[
+  {
+    "family": "Satoshi",
+    "category": "sans",
+    "weights": [
+      300,
+      400,
+      500,
+      700,
+      900
+    ],
+    "italic": true,
+    "foundry": "Fontshare",
+    "tag": "Swiss neo-grotesk",
+    "faces": [
+      {
+        "file": "fonts/satoshi-normal-300-900-Satoshi.woff2",
+        "weight": "300 900",
+        "style": "normal"
+      },
+      {
+        "file": "fonts/satoshi-italic-300-900-full.woff2",
+        "weight": "300 900",
+        "style": "italic"
+      }
+    ]
+  },
+  {
+    "family": "Clash Display",
+    "category": "display",
+    "weights": [
+      200,
+      300,
+      400,
+      500,
+      600,
+      700
+    ],
+    "italic": false,
+    "foundry": "Fontshare",
+    "tag": "Editorial display",
+    "faces": [
+      {
+        "file": "fonts/clash-display-normal-200-700-ClashDisplay.woff2",
+        "weight": "200 700",
+        "style": "normal"
+      }
+    ]
+  },
+  {
+    "family": "Clash Grotesk",
+    "category": "sans",
+    "weights": [
+      200,
+      300,
+      400,
+      500,
+      600,
+      700
+    ],
+    "italic": false,
+    "foundry": "Fontshare",
+    "tag": "Architectural sans",
+    "faces": [
+      {
+        "file": "fonts/clash-grotesk-normal-200-700-ClashGrotesk.woff2",
+        "weight": "200 700",
+        "style": "normal"
+      }
+    ]
+  },
+  {
+    "family": "Cabinet Grotesk",
+    "category": "display",
+    "weights": [
+      100,
+      200,
+      300,
+      400,
+      500,
+      700,
+      800,
+      900
+    ],
+    "italic": false,
+    "foundry": "Fontshare",
+    "tag": "Poster grotesk",
+    "faces": [
+      {
+        "file": "fonts/cabinet-grotesk-normal-100-900-CabinetGrotesk.woff2",
+        "weight": "100 900",
+        "style": "normal"
+      }
+    ]
+  },
+  {
+    "family": "General Sans",
+    "category": "sans",
+    "weights": [
+      200,
+      300,
+      400,
+      500,
+      600,
+      700
+    ],
+    "italic": true,
+    "foundry": "Fontshare",
+    "tag": "Clean studio sans",
+    "faces": [
+      {
+        "file": "fonts/general-sans-normal-200-700-GeneralSans.woff2",
+        "weight": "200 700",
+        "style": "normal"
+      },
+      {
+        "file": "fonts/general-sans-italic-200-700-full.woff2",
+        "weight": "200 700",
+        "style": "italic"
+      }
+    ]
+  },
+  {
+    "family": "Switzer",
+    "category": "sans",
+    "weights": [
+      100,
+      200,
+      300,
+      400,
+      500,
+      600,
+      700,
+      800,
+      900
+    ],
+    "italic": true,
+    "foundry": "Fontshare",
+    "tag": "Classic neo-grotesk",
+    "faces": [
+      {
+        "file": "fonts/switzer-normal-100-900-Switzer.woff2",
+        "weight": "100 900",
+        "style": "normal"
+      },
+      {
+        "file": "fonts/switzer-italic-100-900-full.woff2",
+        "weight": "100 900",
+        "style": "italic"
+      }
+    ]
+  },
+  {
+    "family": "Boska",
+    "category": "serif",
+    "weights": [
+      200,
+      300,
+      400,
+      500,
+      700,
+      900
+    ],
+    "italic": true,
+    "foundry": "Fontshare",
+    "tag": "Luxury fashion serif",
+    "faces": [
+      {
+        "file": "fonts/boska-normal-200-900-Boska.woff2",
+        "weight": "200 900",
+        "style": "normal"
+      },
+      {
+        "file": "fonts/boska-italic-200-900-full.woff2",
+        "weight": "200 900",
+        "style": "italic"
+      }
+    ]
+  },
+  {
+    "family": "Zodiak",
+    "category": "serif",
+    "weights": [
+      100,
+      300,
+      400,
+      700,
+      800,
+      900
+    ],
+    "italic": true,
+    "foundry": "Fontshare",
+    "tag": "Sharp editorial serif",
+    "faces": [
+      {
+        "file": "fonts/zodiak-normal-100-900-Zodiak.woff2",
+        "weight": "100 900",
+        "style": "normal"
+      },
+      {
+        "file": "fonts/zodiak-italic-100-900-full.woff2",
+        "weight": "100 900",
+        "style": "italic"
+      }
+    ]
+  },
+  {
+    "family": "Sentient",
+    "category": "serif",
+    "weights": [
+      200,
+      300,
+      400,
+      500,
+      700
+    ],
+    "italic": true,
+    "foundry": "Fontshare",
+    "tag": "Calligraphic serif",
+    "faces": [
+      {
+        "file": "fonts/sentient-normal-200-700-Sentient.woff2",
+        "weight": "200 700",
+        "style": "normal"
+      },
+      {
+        "file": "fonts/sentient-italic-200-700-full.woff2",
+        "weight": "200 700",
+        "style": "italic"
+      }
+    ]
+  },
+  {
+    "family": "Melodrama",
+    "category": "display",
+    "weights": [
+      300,
+      400,
+      500,
+      600,
+      700
+    ],
+    "italic": false,
+    "foundry": "Fontshare",
+    "tag": "Dramatic serif",
+    "faces": [
+      {
+        "file": "fonts/melodrama-normal-300-700-Melodrama.woff2",
+        "weight": "300 700",
+        "style": "normal"
+      }
+    ]
+  },
+  {
+    "family": "Tanker",
+    "category": "display",
+    "weights": [
+      400
+    ],
+    "italic": false,
+    "foundry": "Fontshare",
+    "tag": "Heavy condensed",
+    "faces": [
+      {
+        "file": "fonts/tanker-normal-400-Tanker.woff2",
+        "weight": "400",
+        "style": "normal"
+      }
+    ]
+  },
+  {
+    "family": "Panchang",
+    "category": "display",
+    "weights": [
+      200,
+      300,
+      400,
+      500,
+      600,
+      700,
+      800
+    ],
+    "italic": false,
+    "foundry": "Fontshare",
+    "tag": "Extended display",
+    "faces": [
+      {
+        "file": "fonts/panchang-normal-200-800-Panchang.woff2",
+        "weight": "200 800",
+        "style": "normal"
+      }
+    ]
+  },
+  {
+    "family": "Gambetta",
+    "category": "serif",
+    "weights": [
+      300,
+      400,
+      500,
+      600,
+      700
+    ],
+    "italic": true,
+    "foundry": "Fontshare",
+    "tag": "Literary serif",
+    "faces": [
+      {
+        "file": "fonts/gambetta-normal-300-700-Gambetta.woff2",
+        "weight": "300 700",
+        "style": "normal"
+      },
+      {
+        "file": "fonts/gambetta-italic-300-700-full.woff2",
+        "weight": "300 700",
+        "style": "italic"
+      }
+    ]
+  },
+  {
+    "family": "Telma",
+    "category": "hand",
+    "weights": [
+      300,
+      400,
+      500,
+      700,
+      900
+    ],
+    "italic": false,
+    "foundry": "Fontshare",
+    "tag": "Brush script",
+    "faces": [
+      {
+        "file": "fonts/telma-normal-300-900-Telma.woff2",
+        "weight": "300 900",
+        "style": "normal"
+      }
+    ]
+  },
+  {
+    "family": "Chillax",
+    "category": "display",
+    "weights": [
+      200,
+      300,
+      400,
+      500,
+      600,
+      700
+    ],
+    "italic": false,
+    "foundry": "Fontshare",
+    "tag": "Geometric rounded",
+    "faces": [
+      {
+        "file": "fonts/chillax-normal-200-700-Chillax.woff2",
+        "weight": "200 700",
+        "style": "normal"
+      }
+    ]
+  },
+  {
+    "family": "Supreme",
+    "category": "sans",
+    "weights": [
+      100,
+      200,
+      300,
+      400,
+      500,
+      700,
+      800
+    ],
+    "italic": true,
+    "foundry": "Fontshare",
+    "tag": "Geometric Futura-style",
+    "faces": [
+      {
+        "file": "fonts/supreme-normal-100-800-Supreme.woff2",
+        "weight": "100 800",
+        "style": "normal"
+      },
+      {
+        "file": "fonts/supreme-italic-100-800-full.woff2",
+        "weight": "100 800",
+        "style": "italic"
+      }
+    ]
+  },
+  {
+    "family": "Author",
+    "category": "sans",
+    "weights": [
+      200,
+      300,
+      400,
+      500,
+      600,
+      700
+    ],
+    "italic": true,
+    "foundry": "Fontshare",
+    "tag": "Editorial grotesque",
+    "faces": [
+      {
+        "file": "fonts/author-normal-200-700-Author.woff2",
+        "weight": "200 700",
+        "style": "normal"
+      },
+      {
+        "file": "fonts/author-italic-200-700-full.woff2",
+        "weight": "200 700",
+        "style": "italic"
+      }
+    ]
+  },
+  {
+    "family": "Expose",
+    "category": "display",
+    "weights": [
+      400,
+      500,
+      700,
+      900
+    ],
+    "italic": false,
+    "foundry": "Fontshare",
+    "tag": "Impact poster",
+    "faces": [
+      {
+        "file": "fonts/expose-normal-400-Expose.woff2",
+        "weight": "400",
+        "style": "normal"
+      },
+      {
+        "file": "fonts/expose-normal-500-full.woff2",
+        "weight": "500",
+        "style": "normal"
+      },
+      {
+        "file": "fonts/expose-normal-700-full.woff2",
+        "weight": "700",
+        "style": "normal"
+      },
+      {
+        "file": "fonts/expose-normal-900-full.woff2",
+        "weight": "900",
+        "style": "normal"
+      }
+    ]
+  },
+  {
+    "family": "Ranade",
+    "category": "sans",
+    "weights": [
+      100,
+      300,
+      400,
+      500,
+      700
+    ],
+    "italic": true,
+    "foundry": "Fontshare",
+    "tag": "Humanist sans",
+    "faces": [
+      {
+        "file": "fonts/ranade-normal-100-700-Ranade.woff2",
+        "weight": "100 700",
+        "style": "normal"
+      },
+      {
+        "file": "fonts/ranade-italic-100-700-full.woff2",
+        "weight": "100 700",
+        "style": "italic"
+      }
+    ]
+  },
+  {
+    "family": "Erode",
+    "category": "serif",
+    "weights": [
+      300,
+      400,
+      500,
+      600,
+      700
+    ],
+    "italic": true,
+    "foundry": "Fontshare",
+    "tag": "Warm book serif",
+    "faces": [
+      {
+        "file": "fonts/erode-normal-300-700-Erode.woff2",
+        "weight": "300 700",
+        "style": "normal"
+      },
+      {
+        "file": "fonts/erode-italic-300-700-full.woff2",
+        "weight": "300 700",
+        "style": "italic"
+      }
+    ]
+  },
+  {
+    "family": "Array",
+    "category": "display",
+    "weights": [
+      400,
+      700
+    ],
+    "italic": false,
+    "foundry": "Fontshare",
+    "tag": "Dot-matrix display",
+    "faces": [
+      {
+        "file": "fonts/array-normal-400-Array.woff2",
+        "weight": "400",
+        "style": "normal"
+      },
+      {
+        "file": "fonts/array-normal-700-full.woff2",
+        "weight": "700",
+        "style": "normal"
+      }
+    ]
+  },
+  {
+    "family": "Kola",
+    "category": "display",
+    "weights": [
+      400
+    ],
+    "italic": false,
+    "foundry": "Fontshare",
+    "tag": "Retro poster",
+    "faces": [
+      {
+        "file": "fonts/kola-normal-400-Kola.woff2",
+        "weight": "400",
+        "style": "normal"
+      }
+    ]
+  },
+  {
+    "family": "Host Grotesk",
+    "category": "sans",
+    "weights": [
+      300,
+      400,
+      500,
+      600,
+      700,
+      800
+    ],
+    "italic": true,
+    "foundry": "Studio",
+    "tag": "Default UI grotesk",
+    "faces": [
+      {
+        "file": "fonts/host-grotesk-italic-300-800-latin-ext.woff2",
+        "weight": "300 800",
+        "style": "italic",
+        "unicodeRange": "U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF"
+      },
+      {
+        "file": "fonts/host-grotesk-italic-300-800-latin.woff2",
+        "weight": "300 800",
+        "style": "italic",
+        "unicodeRange": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
+      },
+      {
+        "file": "fonts/host-grotesk-normal-300-800-latin-ext.woff2",
+        "weight": "300 800",
+        "style": "normal",
+        "unicodeRange": "U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF"
+      },
+      {
+        "file": "fonts/host-grotesk-normal-300-800-latin.woff2",
+        "weight": "300 800",
+        "style": "normal",
+        "unicodeRange": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
+      }
+    ]
+  },
+  {
+    "family": "Geist",
+    "category": "sans",
+    "weights": [
+      100,
+      200,
+      300,
+      400,
+      500,
+      600,
+      700,
+      800,
+      900
+    ],
+    "italic": false,
+    "foundry": "Vercel",
+    "tag": "Swiss technical sans",
+    "faces": [
+      {
+        "file": "fonts/geist-normal-100-900-latin-ext.woff2",
+        "weight": "100 900",
+        "style": "normal",
+        "unicodeRange": "U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF"
+      },
+      {
+        "file": "fonts/geist-normal-100-900-latin.woff2",
+        "weight": "100 900",
+        "style": "normal",
+        "unicodeRange": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
+      }
+    ]
+  },
+  {
+    "family": "Geist Mono",
+    "category": "mono",
+    "weights": [
+      100,
+      200,
+      300,
+      400,
+      500,
+      600,
+      700,
+      800,
+      900
+    ],
+    "italic": false,
+    "foundry": "Vercel",
+    "tag": "Technical mono",
+    "faces": [
+      {
+        "file": "fonts/geist-mono-normal-100-900-latin-ext.woff2",
+        "weight": "100 900",
+        "style": "normal",
+        "unicodeRange": "U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF"
+      },
+      {
+        "file": "fonts/geist-mono-normal-100-900-latin.woff2",
+        "weight": "100 900",
+        "style": "normal",
+        "unicodeRange": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
+      }
+    ]
+  },
+  {
+    "family": "Instrument Serif",
+    "category": "serif",
+    "weights": [
+      400
+    ],
+    "italic": true,
+    "foundry": "Studio",
+    "tag": "Condensed luxury serif",
+    "faces": [
+      {
+        "file": "fonts/instrument-serif-italic-400-latin-ext.woff2",
+        "weight": "400",
+        "style": "italic",
+        "unicodeRange": "U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF"
+      },
+      {
+        "file": "fonts/instrument-serif-italic-400-latin.woff2",
+        "weight": "400",
+        "style": "italic",
+        "unicodeRange": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
+      },
+      {
+        "file": "fonts/instrument-serif-normal-400-latin-ext.woff2",
+        "weight": "400",
+        "style": "normal",
+        "unicodeRange": "U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF"
+      },
+      {
+        "file": "fonts/instrument-serif-normal-400-latin.woff2",
+        "weight": "400",
+        "style": "normal",
+        "unicodeRange": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
+      }
+    ]
+  },
+  {
+    "family": "Instrument Sans",
+    "category": "sans",
+    "weights": [
+      400,
+      500,
+      600,
+      700
+    ],
+    "italic": true,
+    "foundry": "Studio",
+    "tag": "Editorial sans",
+    "faces": [
+      {
+        "file": "fonts/instrument-sans-italic-400-700-latin-ext.woff2",
+        "weight": "400 700",
+        "style": "italic",
+        "unicodeRange": "U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF"
+      },
+      {
+        "file": "fonts/instrument-sans-italic-400-700-latin.woff2",
+        "weight": "400 700",
+        "style": "italic",
+        "unicodeRange": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
+      },
+      {
+        "file": "fonts/instrument-sans-normal-400-700-latin-ext.woff2",
+        "weight": "400 700",
+        "style": "normal",
+        "unicodeRange": "U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF"
+      },
+      {
+        "file": "fonts/instrument-sans-normal-400-700-latin.woff2",
+        "weight": "400 700",
+        "style": "normal",
+        "unicodeRange": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
+      }
+    ]
+  },
+  {
+    "family": "Bricolage Grotesque",
+    "category": "display",
+    "weights": [
+      200,
+      300,
+      400,
+      500,
+      600,
+      700,
+      800
+    ],
+    "italic": false,
+    "foundry": "Studio",
+    "tag": "Expressive grotesk",
+    "faces": [
+      {
+        "file": "fonts/bricolage-grotesque-normal-200-800-latin-ext.woff2",
+        "weight": "200 800",
+        "style": "normal",
+        "unicodeRange": "U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF"
+      },
+      {
+        "file": "fonts/bricolage-grotesque-normal-200-800-latin.woff2",
+        "weight": "200 800",
+        "style": "normal",
+        "unicodeRange": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
+      }
+    ]
+  },
+  {
+    "family": "Fraunces",
+    "category": "serif",
+    "weights": [
+      100,
+      200,
+      300,
+      400,
+      500,
+      600,
+      700,
+      800,
+      900
+    ],
+    "italic": true,
+    "foundry": "Studio",
+    "tag": "Soft editorial serif",
+    "faces": [
+      {
+        "file": "fonts/fraunces-italic-100-900-latin-ext.woff2",
+        "weight": "100 900",
+        "style": "italic",
+        "unicodeRange": "U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF"
+      },
+      {
+        "file": "fonts/fraunces-italic-100-900-latin.woff2",
+        "weight": "100 900",
+        "style": "italic",
+        "unicodeRange": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
+      },
+      {
+        "file": "fonts/fraunces-normal-100-900-latin-ext.woff2",
+        "weight": "100 900",
+        "style": "normal",
+        "unicodeRange": "U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF"
+      },
+      {
+        "file": "fonts/fraunces-normal-100-900-latin.woff2",
+        "weight": "100 900",
+        "style": "normal",
+        "unicodeRange": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
+      }
+    ]
+  },
+  {
+    "family": "Syne",
+    "category": "display",
+    "weights": [
+      400,
+      500,
+      600,
+      700,
+      800
+    ],
+    "italic": false,
+    "foundry": "Studio",
+    "tag": "Avant-garde display",
+    "faces": [
+      {
+        "file": "fonts/syne-normal-400-800-latin-ext.woff2",
+        "weight": "400 800",
+        "style": "normal",
+        "unicodeRange": "U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF"
+      },
+      {
+        "file": "fonts/syne-normal-400-800-latin.woff2",
+        "weight": "400 800",
+        "style": "normal",
+        "unicodeRange": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
+      }
+    ]
+  },
+  {
+    "family": "Unbounded",
+    "category": "display",
+    "weights": [
+      200,
+      300,
+      400,
+      500,
+      600,
+      700,
+      800,
+      900
+    ],
+    "italic": false,
+    "foundry": "Studio",
+    "tag": "Wide futuristic",
+    "faces": [
+      {
+        "file": "fonts/unbounded-normal-200-900-latin-ext.woff2",
+        "weight": "200 900",
+        "style": "normal",
+        "unicodeRange": "U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF"
+      },
+      {
+        "file": "fonts/unbounded-normal-200-900-latin.woff2",
+        "weight": "200 900",
+        "style": "normal",
+        "unicodeRange": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
+      }
+    ]
+  },
+  {
+    "family": "Plus Jakarta Sans",
+    "category": "sans",
+    "weights": [
+      200,
+      300,
+      400,
+      500,
+      600,
+      700,
+      800
+    ],
+    "italic": true,
+    "foundry": "Studio",
+    "tag": "Geometric brand sans",
+    "faces": [
+      {
+        "file": "fonts/plus-jakarta-sans-italic-200-800-latin-ext.woff2",
+        "weight": "200 800",
+        "style": "italic",
+        "unicodeRange": "U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF"
+      },
+      {
+        "file": "fonts/plus-jakarta-sans-italic-200-800-latin.woff2",
+        "weight": "200 800",
+        "style": "italic",
+        "unicodeRange": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
+      },
+      {
+        "file": "fonts/plus-jakarta-sans-normal-200-800-latin-ext.woff2",
+        "weight": "200 800",
+        "style": "normal",
+        "unicodeRange": "U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF"
+      },
+      {
+        "file": "fonts/plus-jakarta-sans-normal-200-800-latin.woff2",
+        "weight": "200 800",
+        "style": "normal",
+        "unicodeRange": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
+      }
+    ]
+  },
+  {
+    "family": "Space Grotesk",
+    "category": "sans",
+    "weights": [
+      300,
+      400,
+      500,
+      600,
+      700
+    ],
+    "italic": false,
+    "foundry": "Studio",
+    "tag": "Tech studio sans",
+    "faces": [
+      {
+        "file": "fonts/space-grotesk-normal-300-700-latin-ext.woff2",
+        "weight": "300 700",
+        "style": "normal",
+        "unicodeRange": "U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF"
+      },
+      {
+        "file": "fonts/space-grotesk-normal-300-700-latin.woff2",
+        "weight": "300 700",
+        "style": "normal",
+        "unicodeRange": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
+      }
+    ]
+  },
+  {
+    "family": "JetBrains Mono",
+    "category": "mono",
+    "weights": [
+      100,
+      200,
+      300,
+      400,
+      500,
+      600,
+      700,
+      800
+    ],
+    "italic": true,
+    "foundry": "JetBrains",
+    "tag": "Developer mono",
+    "faces": [
+      {
+        "file": "fonts/jetbrains-mono-italic-100-800-latin-ext.woff2",
+        "weight": "100 800",
+        "style": "italic",
+        "unicodeRange": "U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF"
+      },
+      {
+        "file": "fonts/jetbrains-mono-italic-100-800-latin.woff2",
+        "weight": "100 800",
+        "style": "italic",
+        "unicodeRange": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
+      },
+      {
+        "file": "fonts/jetbrains-mono-normal-100-800-latin-ext.woff2",
+        "weight": "100 800",
+        "style": "normal",
+        "unicodeRange": "U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF"
+      },
+      {
+        "file": "fonts/jetbrains-mono-normal-100-800-latin.woff2",
+        "weight": "100 800",
+        "style": "normal",
+        "unicodeRange": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
+      }
+    ]
+  },
+  {
+    "family": "Playfair Display",
+    "category": "serif",
+    "weights": [
+      400,
+      500,
+      600,
+      700,
+      800,
+      900
+    ],
+    "italic": true,
+    "foundry": "Studio",
+    "tag": "Classic editorial",
+    "faces": [
+      {
+        "file": "fonts/playfair-display-italic-400-900-latin-ext.woff2",
+        "weight": "400 900",
+        "style": "italic",
+        "unicodeRange": "U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF"
+      },
+      {
+        "file": "fonts/playfair-display-italic-400-900-latin.woff2",
+        "weight": "400 900",
+        "style": "italic",
+        "unicodeRange": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
+      },
+      {
+        "file": "fonts/playfair-display-normal-400-900-latin-ext.woff2",
+        "weight": "400 900",
+        "style": "normal",
+        "unicodeRange": "U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF"
+      },
+      {
+        "file": "fonts/playfair-display-normal-400-900-latin.woff2",
+        "weight": "400 900",
+        "style": "normal",
+        "unicodeRange": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
+      }
+    ]
+  },
+  {
+    "family": "Cormorant Garamond",
+    "category": "serif",
+    "weights": [
+      300,
+      400,
+      500,
+      600,
+      700
+    ],
+    "italic": true,
+    "foundry": "Studio",
+    "tag": "Fine luxury serif",
+    "faces": [
+      {
+        "file": "fonts/cormorant-garamond-italic-300-700-latin-ext.woff2",
+        "weight": "300 700",
+        "style": "italic",
+        "unicodeRange": "U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF"
+      },
+      {
+        "file": "fonts/cormorant-garamond-italic-300-700-latin.woff2",
+        "weight": "300 700",
+        "style": "italic",
+        "unicodeRange": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
+      },
+      {
+        "file": "fonts/cormorant-garamond-normal-300-700-latin-ext.woff2",
+        "weight": "300 700",
+        "style": "normal",
+        "unicodeRange": "U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF"
+      },
+      {
+        "file": "fonts/cormorant-garamond-normal-300-700-latin.woff2",
+        "weight": "300 700",
+        "style": "normal",
+        "unicodeRange": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
+      }
+    ]
+  },
+  {
+    "family": "Bebas Neue",
+    "category": "display",
+    "weights": [
+      400
+    ],
+    "italic": false,
+    "foundry": "Studio",
+    "tag": "All-caps poster",
+    "faces": [
+      {
+        "file": "fonts/bebas-neue-normal-400-latin-ext.woff2",
+        "weight": "400",
+        "style": "normal",
+        "unicodeRange": "U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF"
+      },
+      {
+        "file": "fonts/bebas-neue-normal-400-latin.woff2",
+        "weight": "400",
+        "style": "normal",
+        "unicodeRange": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
+      }
+    ]
+  },
+  {
+    "family": "DM Sans",
+    "category": "sans",
+    "weights": [
+      100,
+      200,
+      300,
+      400,
+      500,
+      600,
+      700,
+      800,
+      900
+    ],
+    "italic": true,
+    "foundry": "Studio",
+    "tag": "Clean geometric",
+    "faces": [
+      {
+        "file": "fonts/dm-sans-italic-100-900-latin-ext.woff2",
+        "weight": "100 900",
+        "style": "italic",
+        "unicodeRange": "U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF"
+      },
+      {
+        "file": "fonts/dm-sans-italic-100-900-latin.woff2",
+        "weight": "100 900",
+        "style": "italic",
+        "unicodeRange": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
+      },
+      {
+        "file": "fonts/dm-sans-normal-100-900-latin-ext.woff2",
+        "weight": "100 900",
+        "style": "normal",
+        "unicodeRange": "U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF"
+      },
+      {
+        "file": "fonts/dm-sans-normal-100-900-latin.woff2",
+        "weight": "100 900",
+        "style": "normal",
+        "unicodeRange": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
+      }
+    ]
+  },
+  {
+    "family": "DM Serif Display",
+    "category": "serif",
+    "weights": [
+      400
+    ],
+    "italic": true,
+    "foundry": "Studio",
+    "tag": "Display serif",
+    "faces": [
+      {
+        "file": "fonts/dm-serif-display-italic-400-latin-ext.woff2",
+        "weight": "400",
+        "style": "italic",
+        "unicodeRange": "U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF"
+      },
+      {
+        "file": "fonts/dm-serif-display-italic-400-latin.woff2",
+        "weight": "400",
+        "style": "italic",
+        "unicodeRange": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
+      },
+      {
+        "file": "fonts/dm-serif-display-normal-400-latin-ext.woff2",
+        "weight": "400",
+        "style": "normal",
+        "unicodeRange": "U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF"
+      },
+      {
+        "file": "fonts/dm-serif-display-normal-400-latin.woff2",
+        "weight": "400",
+        "style": "normal",
+        "unicodeRange": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
+      }
+    ]
+  },
+  {
+    "family": "Outfit",
+    "category": "sans",
+    "weights": [
+      100,
+      200,
+      300,
+      400,
+      500,
+      600,
+      700,
+      800,
+      900
+    ],
+    "italic": false,
+    "foundry": "Studio",
+    "tag": "Modern geometric",
+    "faces": [
+      {
+        "file": "fonts/outfit-normal-100-900-latin-ext.woff2",
+        "weight": "100 900",
+        "style": "normal",
+        "unicodeRange": "U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF"
+      },
+      {
+        "file": "fonts/outfit-normal-100-900-latin.woff2",
+        "weight": "100 900",
+        "style": "normal",
+        "unicodeRange": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
+      }
+    ]
+  }
+]

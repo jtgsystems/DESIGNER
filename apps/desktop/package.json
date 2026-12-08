@@ -1,9 +1,9 @@
 {
   "name": "@opentempl/desktop",
-  "productName": "OpenTempl",
+  "productName": "DESIGNER",
   "private": true,
-  "version": "0.1.0",
-  "description": "OpenTempl desktop: the free design tool, offline, in its own window.",
+  "version": "0.2.0",
+  "description": "DESIGNER desktop: studio-grade offline design app with 40 bundled designer fonts.",
   "main": "main.cjs",
   "author": {
     "name": "Noah",
@@ -15,11 +15,12 @@
     "start": "electron .",
     "pack:mac": "electron-builder --mac dmg --arm64 --x64",
     "pack:win": "electron-builder --win nsis --x64",
-    "pack:linux": "electron-builder --linux AppImage deb --x64"
+    "pack:linux": "electron-builder --linux AppImage deb --x64",
+    "pack:linux:dir": "electron-builder --linux dir --x64"
   },
   "build": {
-    "appId": "app.opentempl.desktop",
-    "productName": "OpenTempl",
+    "appId": "app.jtgsystems.designer",
+    "productName": "DESIGNER",
     "files": [
       "main.cjs",
       "preload.cjs",
@@ -41,8 +42,8 @@
     "linux": {
       "icon": "icon.png",
       "category": "Graphics",
-      "executableName": "opentempl",
-      "maintainer": "Noah <261804785+noah-thing@users.noreply.github.com>",
+      "executableName": "designer",
+      "maintainer": "John Gallie <jtgsystems@gmail.com>",
       "artifactName": "${productName}-${version}-linux-x64.${ext}"
     },
     "fileAssociations": [

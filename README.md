@@ -2,12 +2,26 @@
   <img src=".github/readme/icon.png" width="128" alt="OpenTempl">
 </p>
 
-<h1 align="center">OpenTempl</h1>
+<h1 align="center">DESIGNER</h1>
 
 <p align="center">
-  A free design app for posters, social posts and slides.<br>
-  No account, no paywall, and your designs stay on your computer.
+  Studio-grade offline design app for posters, social posts, brand kits and slides.<br>
+  Forked from <a href="https://github.com/noah-thing/opentempl">OpenTempl</a> (MIT) by <a href="https://github.com/jtgsystems">JTG Systems</a> — upgraded with 40 bundled offline designer fonts, curated studio pairings, and full custom-font export embedding.
 </p>
+
+## What's New in DESIGNER (`v0.2.0`)
+
+- **40 Bundled Offline Studio Fonts (`2.74 MB` variable WOFF2):** Instant zero-latency rendering and offline PNG/SVG/PDF/PPTX export with zero external font dependency:
+  - **Fontshare (ITF Free Font License):** Satoshi, Clash Display, Clash Grotesk, Cabinet Grotesk, General Sans, Switzer, Boska, Zodiak, Sentient, Melodrama, Tanker, Panchang, Gambetta, Telma, Chillax, Supreme, Author, Expose, Ranade, Erode, Array, Kola.
+  - **Open-Source Studio Icons (SIL OFL):** Host Grotesk, Geist, Geist Mono, Instrument Serif, Instrument Sans, Bricolage Grotesque, Fraunces, Syne, Unbounded, Plus Jakarta Sans, Space Grotesk, JetBrains Mono, Playfair Display, Cormorant Garamond, Bebas Neue, DM Sans, DM Serif Display, Outfit.
+- **Upgraded Font Picker & Brand Kit:** Dedicated **Studio (40)** filter, search by family, foundry (`Fontshare`, `Vercel`, `JetBrains`) or style (`luxury`, `swiss`, `poster`, `condensed`), direct `.woff2`/`.woff`/`.ttf`/`.otf` upload inside the Font Panel, and full categorized font selection in Brand Kits (fixing the 400-font truncation limit).
+- **Fixed Custom Font Export Embedding:** Uploaded custom fonts are now registered in the live export pipeline and inlined as base64 `@font-face` data URLs in SVG, PNG, PDF and PPTX exports.
+- **23 Studio Font Pairings, 22 Palettes & New Text Combos:** One-click typography & palette restyling across pages using Swiss Neo, Luxury Vogue, Modern Mag, Agency Bold, Tech Minimal, Dramatic, Futurist, and Industrial pairings.
+- **Reproducible Font Pack Script:** Run `npm run fonts:fetch` (`scripts/fetch-studio-fonts.mjs`) to refresh or expand the offline Studio font bundle.
+
+---
+
+### Upstream OpenTempl Overview
 
 <p align="center">
   <a href="https://opentempl.org"><b>opentempl.org</b></a>

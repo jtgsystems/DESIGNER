@@ -1,6 +1,6 @@
 {
-  "name": "OpenTempl",
-  "short_name": "OpenTempl",
+  "name": "DESIGNER",
+  "short_name": "DESIGNER",
   "description": "A free, open source design tool. Your files stay on your machine.",
   "start_url": "./",
   "scope": "./",

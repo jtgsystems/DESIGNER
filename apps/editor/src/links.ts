@@ -1,5 +1,5 @@
 export const SITE_URL = 'https://opentempl.org';
-export const REPO_URL = 'https://github.com/noah-thing/opentempl';
+export const REPO_URL = 'https://github.com/jtgsystems/DESIGNER';
 // Flip when the repository goes public; until then the source links would 404.
 export const REPO_PUBLIC = true;
 export const X_URL = 'https://x.com/fsconfig';

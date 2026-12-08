@@ -90,7 +90,7 @@ export function Home({ jump }: { jump?: 'templates' } = {}) {
   }, []);
 
   useEffect(() => {
-    document.title = 'OpenTempl';
+    document.title = 'DESIGNER';
     const load = () =>
       listDesigns().then((list) => {
         setDesigns(list);

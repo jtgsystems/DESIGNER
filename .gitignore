@@ -1,5 +1,7 @@
 node_modules/
 dist/
+apps/desktop/app/
+apps/desktop/release/
 .DS_Store
 *.log
 qa/out/
@@ -8,6 +10,7 @@ apps/editor/templates/shots/
 assets/raw/
 .vercel
 .env*
+.hypergrep/
 
 # local working notes, never published
 .local-notes/
