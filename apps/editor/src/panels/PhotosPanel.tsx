@@ -124,7 +124,7 @@ export default function PhotosPanel() {
             </button>
           ) : null}
           <p className="hint" style={{ marginTop: 12 }}>
-            Free photos from Unsplash. OpenTempl saves the photographer's credit with each photo you place.
+            Free photos from Unsplash. DESIGNER saves the photographer's credit with each photo you place.
           </p>
         </>
       )}

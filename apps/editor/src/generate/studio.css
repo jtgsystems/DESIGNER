@@ -95,7 +95,7 @@
   overflow: hidden;
   background: var(--paper-2);
   aspect-ratio: 2 / 3;
-  transition: transform 0.2s var(--ease), box-shadow 0.2s var(--ease);
+  transition: box-shadow 0.2s var(--ease);
 }
 .look-img img {
   width: 100%;
@@ -104,8 +104,7 @@
   display: block;
 }
 .look-card:hover .look-img {
-  transform: translateY(-2px);
-  box-shadow: var(--shadow-2);
+  box-shadow: 0 0 0 2px var(--ink-2), var(--shadow-2);
 }
 .look-card.is-on .look-img {
   box-shadow: 0 0 0 3px var(--ink);

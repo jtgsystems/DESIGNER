@@ -495,6 +495,8 @@ input[type='range']:active::-webkit-slider-thumb {
 .panel-body {
   flex: 1;
   overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
   padding: 4px 16px 24px;
   scrollbar-width: thin;
 }
@@ -556,6 +558,7 @@ input[type='range']:active::-webkit-slider-thumb {
 .viewport {
   flex: 1;
   overflow: auto;
+  overscroll-behavior: contain;
   position: relative;
   background-color: var(--paper);
   scrollbar-width: thin;
@@ -1165,11 +1168,11 @@ input[type='range']:active::-webkit-slider-thumb {
   border-radius: 8px;
   overflow: hidden;
   box-shadow: 0 0 0 1px var(--line);
-  transition: box-shadow 0.14s var(--ease), transform 0.14s var(--ease);
+  transition: box-shadow 0.14s var(--ease);
   background: var(--paper);
 }
 .strip-page:hover {
-  transform: translateY(-2px);
+  box-shadow: 0 0 0 2px var(--ink-3);
 }
 .strip-page.is-on {
   box-shadow: 0 0 0 2px var(--ink);
@@ -1391,14 +1394,11 @@ input[type='range']:active::-webkit-slider-thumb {
   background: var(--paper);
   overflow: hidden;
   position: relative;
-  transition: transform 0.16s var(--ease), box-shadow 0.16s var(--ease);
+  transition: box-shadow 0.14s var(--ease);
   cursor: grab;
 }
 .tile:hover {
   box-shadow: 0 0 0 2px var(--ink);
-}
-.tile:active {
-  transform: scale(0.97);
 }
 .tile img {
   width: 100%;
@@ -2674,7 +2674,7 @@ kbd {
 
 .photo-cols {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 8px;
   margin-top: 10px;
   align-items: start;
@@ -2683,13 +2683,23 @@ kbd {
   display: flex;
   flex-direction: column;
   gap: 8px;
+  min-width: 0;
 }
 .photo-tile {
   position: relative;
+  min-width: 0;
 }
 .photo-tile .tile {
   display: block;
   width: 100%;
+  position: relative;
+}
+.photo-tile .tile img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 .photo-credit {
   position: absolute;

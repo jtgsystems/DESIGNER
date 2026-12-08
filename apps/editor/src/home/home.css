@@ -443,11 +443,11 @@ body {
   max-height: 86%;
   background: #fff;
   box-shadow: 0 16px 30px -16px rgba(0, 0, 0, 0.8);
-  transition: transform 0.3s var(--ease);
+  transition: box-shadow 0.2s var(--ease);
   overflow: hidden;
 }
 .design-thumb:hover .design-paper {
-  transform: translateY(-3px);
+  box-shadow: 0 0 0 2px var(--ink-2), 0 16px 30px -16px rgba(0, 0, 0, 0.85);
 }
 .design-paper img {
   display: block;
@@ -497,8 +497,8 @@ body {
   display: flex;
   gap: 14px;
   overflow-x: auto;
+  overscroll-behavior: contain;
   padding-bottom: 10px;
-  scroll-snap-type: x proximity;
 }
 .look-tile {
   flex: none;
@@ -509,7 +509,6 @@ body {
   text-decoration: none;
   font-size: 13px;
   font-weight: 500;
-  scroll-snap-align: start;
 }
 .look-tile img {
   width: 168px;
@@ -517,13 +516,13 @@ body {
   object-fit: cover;
   border-radius: var(--r-2);
   background: var(--sheet);
-  transition: transform 0.3s var(--ease);
+  transition: box-shadow 0.2s var(--ease);
 }
 .look-tile:hover {
   color: var(--ink);
 }
 .look-tile:hover img {
-  transform: translateY(-3px);
+  box-shadow: 0 0 0 2px var(--ink);
 }
 
 /* The template wall */
@@ -569,15 +568,13 @@ body {
   aspect-ratio: auto;
   display: block;
   width: 100%;
-  height: auto;
   border-radius: 4px;
   background: var(--sheet);
   box-shadow: 0 18px 36px -22px rgba(0, 0, 0, 0.9);
-  transition: transform 0.3s var(--ease), box-shadow 0.3s var(--ease);
+  transition: box-shadow 0.2s var(--ease);
 }
 .wall-card:hover img {
-  transform: translateY(-4px);
-  box-shadow: 0 26px 44px -22px rgba(0, 0, 0, 0.95);
+  box-shadow: 0 0 0 2px var(--ink-2), 0 18px 36px -22px rgba(0, 0, 0, 0.95);
 }
 .wall-live {
   display: block;

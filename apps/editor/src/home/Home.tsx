@@ -414,8 +414,11 @@ function PosterBloom({ looks }: { looks: Look[] }) {
     if (!c || !b || !sheet) return;
     const draw = () => {
       const k = c.clientWidth / BOX.w, dpr = window.devicePixelRatio || 1;
-      c.width = Math.round(BOX.w * k * dpr);
-      c.height = Math.round(BOX.h * k * dpr);
+      const nw = Math.round(BOX.w * k * dpr);
+      const nh = Math.round(BOX.h * k * dpr);
+      if (!nw || !nh || (c.width === nw && c.height === nh)) return;
+      c.width = nw;
+      c.height = nh;
       const ctx = c.getContext('2d')!;
       ctx.setTransform(k * dpr, 0, 0, k * dpr, 0, 0);
       const ink = (x: number, y: number) => {

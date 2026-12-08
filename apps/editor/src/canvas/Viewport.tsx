@@ -29,8 +29,10 @@ export function Viewport() {
     if (!el) return;
     const narrow = el.clientWidth < 700;
     const pad = view === 'grid' ? 120 : narrow ? 150 : 180;
-    const z = Math.min((el.clientWidth - (narrow ? 28 : 128)) / meta.w, (el.clientHeight - pad) / meta.h);
-    editor.ui.set({ zoom: Math.max(ZOOM_MIN, Math.min(view === 'grid' ? 0.4 : 2, z * (view === 'grid' ? 0.42 : 1))) });
+    const z = Math.min((el.clientWidth - (narrow ? 32 : 136)) / meta.w, (el.clientHeight - pad) / meta.h);
+    const next = Math.max(ZOOM_MIN, Math.min(view === 'grid' ? 0.4 : 2, z * (view === 'grid' ? 0.42 : 1)));
+    if (Math.abs(next - editor.state.zoom) < 0.002) return;
+    editor.ui.set({ zoom: next });
   }, [editor, meta.w, meta.h, view]);
 
   useLayoutEffect(() => {
