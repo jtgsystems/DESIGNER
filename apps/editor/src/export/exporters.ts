@@ -8,7 +8,7 @@ import { renderGif } from './gif';
 import { writeTavlaFile } from './tavlaFile';
 import { safeLink } from '../render/safe';
 
-export type ExportFormat = 'png' | 'jpg' | 'webp' | 'pdf' | 'svg' | 'tavla' | 'video' | 'gif' | 'pptx';
+export type ExportFormat = 'png' | 'jpg' | 'webp' | 'pdf' | 'svg' | 'html' | 'tavla' | 'video' | 'gif' | 'pptx';
 
 export interface ExportOptions {
   format: ExportFormat;
@@ -45,6 +45,13 @@ export async function exportDesign(doc: DesignDoc, opts: ExportOptions) {
 
   if (opts.format === 'tavla') {
     download(await writeTavlaFile(doc), `${name}.opentempl`);
+    return;
+  }
+
+  if (opts.format === 'html') {
+    const { renderWebsiteHtml } = await import('./htmlWebsite');
+    const html = await renderWebsiteHtml(doc, snap, pages, opts.onProgress);
+    download(new Blob([html], { type: 'text/html;charset=utf-8' }), `${name}.html`);
     return;
   }
 

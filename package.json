@@ -2,15 +2,15 @@
   "name": "designer",
   "private": true,
   "version": "0.2.0",
-  "description": "DESIGNER — offline-first studio design app with bundled Fontshare & OFL typography (forked from OpenTempl, MIT).",
+  "description": "DESIGNER \u2014 offline-first studio design app with bundled Fontshare & OFL typography (forked from OpenTempl, MIT).",
   "license": "MIT",
   "workspaces": [
     "apps/*"
   ],
   "scripts": {
-    "dev": "npm run dev -w @opentempl/editor",
-    "dev:site": "npm run dev -w @opentempl/site",
-    "build": "npm run build -w @opentempl/site && npm run build -w @opentempl/editor",
+    "dev": "node init && npm run dev -w @opentempl/editor",
+    "dev:site": "node init && npm run dev -w @opentempl/site",
+    "build": "node init && npm run build -w @opentempl/site && npm run build -w @opentempl/editor",
     "fonts:fetch": "node scripts/fetch-studio-fonts.mjs",
     "preview": "npx vite preview --outDir dist --port 4173",
     "typecheck": "npm run typecheck -w @opentempl/editor",

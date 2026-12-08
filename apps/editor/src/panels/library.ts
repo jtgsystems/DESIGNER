@@ -19,6 +19,7 @@ export type LibraryItem =
   | { kind: 'svg'; svg: string; name: string; w?: number; h?: number; source?: string }
   | { kind: 'photo'; url: string; credit?: string; name: string; w: number; h: number; download?: string }
   | { kind: 'elements'; elements: Element[] } // combos, text presets, frames, stickers built from elements
+  | { kind: 'web-section'; elements: Element[]; height: number } // full-width draggable website bands
   | { kind: 'text'; patch: Partial<import('../doc/types').TextElement> };
 
 export function dragProps(item: LibraryItem | (() => LibraryItem)) {
@@ -122,6 +123,40 @@ export function addLibraryItem(editor: Editor, item: LibraryItem, at?: Point, ov
       // Image placeholders inside combos become empty frames.
       const fixed = scaled.map((e) => (e.type === 'image' && !e.assetId ? { ...makeImage(), ...e } : e));
       editor.add(fixed as Element[], { at });
+      break;
+    }
+    case 'web-section': {
+      // Scale website band cleanly to full page width; snap to drop Y or stack below lowest element.
+      const groups = new Map<Id, Id>();
+      const els = cloneElements(item.elements, groups);
+      const pageW = editor.s.meta.width;
+      const pageH = editor.s.meta.height;
+      const s = pageW / 1440;
+      const secH = Math.max(40, Math.round(item.height * s));
+      const scaled = els.map((e) => {
+        const out: Element = { ...e, x: e.x * s, y: e.y * s, w: e.w * s, h: e.h * s } as Element;
+        if (out.type === 'text') out.fontSize = Math.max(10, Math.round(out.fontSize * s * 10) / 10);
+        if (out.type === 'line') out.width = Math.max(1, out.width * s);
+        return out;
+      });
+      const fixed = scaled.map((e) => (e.type === 'image' && !e.assetId ? { ...makeImage(), ...e } : e));
+      let targetY = 0;
+      if (at) {
+        targetY = Math.max(0, Math.round(at.y - secH / 2));
+      } else {
+        const pageId = editor.state.activePageId ?? editor.s.pageOrder[0];
+        const existingIds = pageId ? editor.s.pages[pageId]?.elementIds ?? [] : [];
+        let maxBottom = 0;
+        for (const eid of existingIds) {
+          const ex = editor.s.elements[eid];
+          if (ex && !ex.hidden) maxBottom = Math.max(maxBottom, ex.y + ex.h);
+        }
+        targetY = Math.round(maxBottom);
+      }
+      if (targetY + secH > pageH) {
+        editor.doc.setMeta({ height: Math.min(12000, Math.ceil(targetY + secH)) });
+      }
+      editor.add(fixed as Element[], { at: { x: pageW / 2, y: targetY + secH / 2 } });
       break;
     }
   }

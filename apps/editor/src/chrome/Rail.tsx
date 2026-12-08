@@ -11,6 +11,7 @@ const ITEMS: { id: PanelId; label: string; icon: string }[] = [
   { id: 'uploads', label: 'Uploads', icon: 'nav-uploads' },
   { id: 'draw', label: 'Draw', icon: 'nav-draw' },
   { id: 'vector', label: 'Vector', icon: 'bezier' },
+  { id: 'web', label: 'Web', icon: 'nav-web' },
   { id: 'audio', label: 'Audio', icon: 'nav-audio' },
   { id: 'brand', label: 'Brand', icon: 'nav-brand' },
   { id: 'layers', label: 'Layers', icon: 'nav-layers' },

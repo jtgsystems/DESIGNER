@@ -12,6 +12,7 @@ const PANELS: Partial<Record<Exclude<PanelId, null>, { title: string; C: Compone
   uploads: { title: 'Uploads', C: lazy(() => import('../panels/UploadsPanel')) },
   draw: { title: 'Draw', C: lazy(() => import('../panels/DrawPanel')) },
   vector: { title: 'Vectorize', C: lazy(() => import('../panels/VectorPanel')) },
+  web: { title: 'Website', C: lazy(() => import('../panels/WebPanel')) },
   audio: { title: 'Audio', C: lazy(() => import('../panels/AudioPanel')) },
   styles: { title: 'Styles', C: lazy(() => import('../panels/StylesPanel')) },
   check: { title: 'Check the design', C: lazy(() => import('../panels/CheckPanel')) },

@@ -12,7 +12,7 @@
   },
   "license": "MIT",
   "scripts": {
-    "start": "electron .",
+    "start": "node init && electron .",
     "pack:mac": "electron-builder --mac dmg --arm64 --x64",
     "pack:win": "electron-builder --win nsis --x64",
     "pack:linux": "electron-builder --linux AppImage deb --x64",

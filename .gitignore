@@ -9,8 +9,8 @@ assets/raw/*.png
 apps/editor/templates/shots/
 assets/raw/
 .vercel
-.env*
 .hypergrep/
 
 # local working notes, never published
 .local-notes/
+config.bat
