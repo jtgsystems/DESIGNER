@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="128" y1="64" x2="896" y2="960" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2A3BFF"/>
+      <stop offset="52%" stop-color="#1A26D6"/>
+      <stop offset="100%" stop-color="#0B0E24"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="30%" cy="22%" r="72%">
+      <stop offset="0%" stop-color="#6B7BFF" stop-opacity="0.45"/>
+      <stop offset="65%" stop-color="#2131F5" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="rim" x1="140" y1="70" x2="884" y2="954" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.42"/>
+      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0.35"/>
+    </linearGradient>
+    <linearGradient id="letter" x1="270" y1="220" x2="740" y2="800" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#E9ECFF"/>
+    </linearGradient>
+    <clipPath id="squircle">
+      <rect x="48" y="48" width="928" height="928" rx="216"/>
+    </clipPath>
+  </defs>
+
+  <!-- Main studio squircle -->
+  <g clip-path="url(#squircle)">
+    <rect x="48" y="48" width="928" height="928" fill="url(#bg)"/>
+    <rect x="48" y="48" width="928" height="928" fill="url(#glow)"/>
+
+    <!-- Subtle Swiss drafting grid -->
+    <g stroke="#FFFFFF" stroke-opacity="0.065" stroke-width="2">
+      <line x1="264" y1="48" x2="264" y2="976"/>
+      <line x1="512" y1="48" x2="512" y2="976"/>
+      <line x1="760" y1="48" x2="760" y2="976"/>
+      <line x1="48" y1="264" x2="976" y2="264"/>
+      <line x1="48" y1="512" x2="976" y2="512"/>
+      <line x1="48" y1="760" x2="976" y2="760"/>
+    </g>
+  </g>
+
+  <!-- Crisp inner rim highlight -->
+  <rect x="52" y="52" width="920" height="920" rx="212" stroke="url(#rim)" stroke-width="8"/>
+
+  <!-- Precision architectural D monogram -->
+  <path
+    fill-rule="evenodd"
+    clip-rule="evenodd"
+    d="M276 232 H496 C666 232 772 344 772 512 C772 680 666 792 496 792 H276 Z
+       M396 346 V678 H492 C594 678 650 612 650 512 C650 412 594 346 492 346 H396 Z"
+    fill="url(#letter)"
+  />
+
+  <!-- Vector Bezier tangent line & control handles (anchored at exact curve tangent point 496,232) -->
+  <line x1="496" y1="232" x2="748" y2="232" stroke="#FFE600" stroke-width="14" stroke-linecap="round"/>
+  <circle cx="756" cy="232" r="24" fill="#FFE600"/>
+  <rect x="468" y="204" width="56" height="56" rx="10" fill="#FFFFFF" stroke="#1A26D6" stroke-width="12"/>
+  <rect x="248" y="764" width="56" height="56" rx="10" fill="#FFE600" stroke="#0E1438" stroke-width="10"/>
+</svg>

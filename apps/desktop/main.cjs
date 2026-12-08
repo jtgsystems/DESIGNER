@@ -11,6 +11,8 @@ protocol.registerSchemesAsPrivileged([
 ]);
 
 const APP_DIR = path.join(__dirname, 'app');
+const APP_ICON = path.join(__dirname, 'icon.png');
+app.setName('DESIGNER');
 let win = null;
 let pendingFile = null;
 
@@ -20,6 +22,8 @@ function createWindow() {
     height: 920,
     minWidth: 960,
     minHeight: 640,
+    title: 'DESIGNER',
+    icon: fs.existsSync(APP_ICON) ? APP_ICON : undefined,
     backgroundColor: '#EDEDF0',
     titleBarStyle: 'hiddenInset',
     trafficLightPosition: { x: 14, y: 17 },
