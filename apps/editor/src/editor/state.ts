@@ -12,6 +12,7 @@ export type PanelId =
   | 'uploads'
   | 'draw'
   | 'vector'
+  | 'web'
   | 'brand'
   | 'layers'
   | 'apps'

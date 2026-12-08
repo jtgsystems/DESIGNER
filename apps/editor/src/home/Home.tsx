@@ -27,6 +27,7 @@ const DESKTOP_LINK = !window.tavlaDesktop;
 type Bloom = { look: string; src: string; pin: string; author: string; width: number; height: number; crop: { left: number; top: number; width: number; height: number }; cols: number; rows: number; inks: string[]; grid: string };
 
 const BLANKS = [
+  ['web-desktop', 'Website'],
   ['a3-poster', 'Poster'],
   ['story', 'Story'],
   ['ig-post', 'Post'],

@@ -13,6 +13,7 @@ const FORMATS: { id: ExportFormat; name: string; note: string }[] = [
   { id: 'webp', name: 'WebP', note: 'Smallest images for the web' },
   { id: 'pdf', name: 'PDF', note: 'For print, links stay clickable' },
   { id: 'svg', name: 'SVG', note: 'Vector, opens in Figma' },
+  { id: 'html', name: 'HTML Website', note: 'Standalone responsive .html site with links' },
   { id: 'pptx', name: 'PowerPoint', note: 'Editable slides, opens in Keynote' },
   { id: 'video', name: 'MP4 video', note: 'Pages, animation and sound' },
   { id: 'gif', name: 'GIF', note: 'A small looping animation' },
